@@ -93,6 +93,8 @@ To open a dashboard in a headerless (no address bar/tabs) browser window, e.g. f
 
 Requires Chrome or Edge. Defaults to Chrome; pass `--browser edge` to use Edge instead. Pass a different dashboard name as the argument (defaults to `rates`), and optionally `--width`/`--height`.
 
+Each kiosk window reports its position and size to the backend, which saves them to `data/window_layout.json` (gitignored). The next `kiosk` or `fresh_start` reopens each dashboard where you left it. Passing `--width`/`--height` ignores the saved layout.
+
 ### Fresh Start
 
 To reset everything in one step — stopping any backend, frontend, or kiosk windows left over from a previous run, then starting the backend, frontend, and a kiosk window for every dashboard in `dashboards/`:

@@ -59,6 +59,30 @@ function buildReferenceLine(referenceLine) {
   };
 }
 
+/** One shared, body-level tooltip so it isn't clipped by a panel's overflow. */
+let tooltipEl = null;
+
+function showTooltip(text, anchorRect) {
+  if (!tooltipEl) {
+    tooltipEl = document.createElement("div");
+    tooltipEl.className = "title-tooltip";
+    document.body.appendChild(tooltipEl);
+  }
+  tooltipEl.textContent = text;
+  tooltipEl.style.display = "block";
+  const margin = 4;
+  const left = Math.min(
+    anchorRect.left,
+    window.innerWidth - tooltipEl.offsetWidth - margin,
+  );
+  tooltipEl.style.left = `${Math.max(left, margin)}px`;
+  tooltipEl.style.top = `${anchorRect.bottom + margin}px`;
+}
+
+function hideTooltip() {
+  if (tooltipEl) tooltipEl.style.display = "none";
+}
+
 /** Line panel: renders one or more overlaid Plotly line traces. Returns { update(points), destroy() }. */
 function render(el, data, options = {}) {
   const traces = buildTraces(data.traces, options.color);
@@ -88,11 +112,39 @@ function render(el, data, options = {}) {
     { responsive: true, displayModeBar: false },
   );
 
+  // Plotly's drag layer sits above the SVG title and swallows hover, so a transparent
+  // HTML overlay is positioned exactly over the title text to carry the native tooltip.
+  const panelEl = el.parentElement;
+  let tipEl = null;
+  function applyTitleTooltip() {
+    const titleEl = el.querySelector(".gtitle");
+    if (!titleEl || !options.tooltip) return;
+    if (!tipEl) {
+      tipEl = document.createElement("div");
+      tipEl.className = "panel-title-tip";
+      tipEl.addEventListener("mouseenter", () =>
+        showTooltip(options.tooltip, tipEl.getBoundingClientRect()),
+      );
+      tipEl.addEventListener("mouseleave", hideTooltip);
+      panelEl.appendChild(tipEl);
+    }
+    const t = titleEl.getBoundingClientRect();
+    const p = panelEl.getBoundingClientRect();
+    Object.assign(tipEl.style, {
+      left: `${t.left - p.left}px`,
+      top: `${t.top - p.top}px`,
+      width: `${t.width}px`,
+      height: `${t.height}px`,
+    });
+  }
+  applyTitleTooltip();
+
   // GridStack can finalize an item's true pixel size slightly after mount, and
   // Plotly's own `responsive: true` sometimes misses that first resize, leaving
   // the chart stuck smaller than its container. Watch the container directly.
-  const resizeObserver = new ResizeObserver(() => {
-    Plotly.Plots.resize(el);
+  const resizeObserver = new ResizeObserver(async () => {
+    await Plotly.Plots.resize(el);
+    applyTitleTooltip();
   });
   resizeObserver.observe(el);
 
@@ -104,6 +156,8 @@ function render(el, data, options = {}) {
     },
     destroy() {
       resizeObserver.disconnect();
+      hideTooltip();
+      tipEl?.remove();
       Plotly.purge(el);
     },
   };

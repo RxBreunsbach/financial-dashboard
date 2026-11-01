@@ -4,24 +4,15 @@
   "variables": [],
   "panels": [
     {
-      "id": "dgs2",
-      "type": "line",
-      "x": 4,
-      "y": 0,
-      "w": 4,
-      "h": 4,
-      "series": "fred:DGS2 - fred:DGS3MO",
-      "title": "2Y - 3M"
-    },
-    {
       "id": "spread",
       "type": "line",
       "x": 0,
       "y": 4,
-      "w": 6,
-      "h": 4,
+      "w": 4,
+      "h": 2,
       "series": "fred:DCOILWTICO",
-      "title": "WTI Crude $/barrel)"
+      "title": "WTI Crude $/bbl",
+      "tooltip": "WTI Crude Oil, $ per barrel"
     },
     {
       "id": "new-1790395740700-0",
@@ -37,18 +28,20 @@
         "fred:DGS30",
         "fred:SOFR"
       ],
-      "title": "SOFR, 3MO,10Yr,30Yr",
+      "title": "SOFR, 3M, 10Y, 30Y",
+      "tooltip": "SOFR, 3-Month, 2-Year, 10-Year and 30-Year Treasury yields",
       "color": "#ef4444"
     },
     {
       "id": "new-1790654849714-0",
       "type": "line",
-      "x": 6,
+      "x": 8,
       "y": 4,
-      "w": 6,
-      "h": 4,
+      "w": 4,
+      "h": 2,
       "series": "fred:GASDESW * 42",
       "title": "Diesel",
+      "tooltip": "US ultra-low-sulfur diesel retail price, $ per barrel (weekly, per-gallon price x 42)",
       "color": "#ef4444"
     },
     {
@@ -57,7 +50,7 @@
       "x": 8,
       "y": 0,
       "w": 4,
-      "h": 4,
+      "h": 2,
       "series": [
         "fred:IMPCH - fred:EXPCH",
         "fred:IMPCA - fred:EXPCA",
@@ -65,7 +58,98 @@
         "fred:IMPJP - fred:EXPJP",
         "fred:IMP0003 - fred:EXP0003"
       ],
-      "title": "Balance of Trade"
+      "title": "Balance of Trade",
+      "tooltip": "Balance of Trade: imports minus exports, by country/region"
+    },
+    {
+      "id": "cpi-ppi-yoy",
+      "type": "line",
+      "x": 4,
+      "y": 2,
+      "w": 4,
+      "h": 2,
+      "series": [
+        "fred:CPIAUCSL",
+        "fred:CPILFESL",
+        "fred:PPIFIS"
+      ],
+      "transform": "yoy",
+      "title": "CPI / PPI YoY %",
+      "tooltip": "Price indexes, year-over-year %: CPI, core CPI, producer price index"
+    },
+    {
+      "id": "mortgage30us",
+      "type": "line",
+      "x": 8,
+      "y": 2,
+      "w": 4,
+      "h": 2,
+      "series": "fred:MORTGAGE30US",
+      "title": "30Y Mortgage Rate",
+      "tooltip": "30-Year Fixed Mortgage Rate (Freddie Mac, weekly)"
+    },
+    {
+      "id": "dexjpus",
+      "type": "line",
+      "x": 4,
+      "y": 4,
+      "w": 4,
+      "h": 2,
+      "series": "fred:DEXJPUS",
+      "title": "Yen per $$$",
+      "tooltip": "Japanese Yen per US Dollar (JPY/USD)",
+      "referenceLine": 160
+    },
+    {
+      "id": "retail-sales",
+      "type": "line",
+      "x": 4,
+      "y": 0,
+      "w": 4,
+      "h": 2,
+      "series": "fred:RSAFS",
+      "title": "Retail Sales",
+      "tooltip": "Advance Retail Sales: Retail Trade and Food Services, $ millions (monthly, seasonally adjusted)"
+    },
+    {
+      "id": "irx",
+      "type": "line",
+      "x": 0,
+      "y": 6,
+      "w": 4,
+      "h": 2,
+      "series": [
+        "stock:IRX",
+        "fred:DGS3MO"
+      ],
+      "title": "13-Week T-Bill Yield vs FRED DGS3MO",
+      "tooltip": "CBOE 13-Week Treasury Bill Index (^IRX, Yahoo Finance) vs FRED's 3-Month Treasury Constant Maturity Rate (DGS3MO), %"
+    },
+    {
+      "id": "breakeven-inflation",
+      "type": "line",
+      "x": 4,
+      "y": 6,
+      "w": 4,
+      "h": 2,
+      "series": [
+        "fred:DGS5 - fred:DFII5",
+        "fred:DGS10 - fred:DFII10",
+        "fred:DGS30 - fred:DFII30"
+      ],
+      "title": "Breakeven Inflation Rate",
+      "tooltip": "Nominal Treasury yield minus TIPS yield at the same maturity (5Y/10Y/30Y), % \u2014 the market's implied average inflation expectation over that horizon"
+    },
+    {
+      "id": "ccc-spread",
+      "type": "line",
+      "x": 8,
+      "y": 6,
+      "w": 4,
+      "h": 2,
+      "series": "fred:BAMLH0A3HYC",
+      "title": "CCC & Below High-Yield OAS",
+      "tooltip": "ICE BofA US High Yield CCC & Below Index Option-Adjusted Spread, % (credit risk premium over Treasuries for the riskiest tier of high-yield corporate bonds)"
     }
   ]
 }

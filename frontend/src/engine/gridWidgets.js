@@ -14,6 +14,16 @@ export function addPanelWidget(grid, panelSpec) {
   const panelDiv = document.createElement("div");
   panelDiv.className = "panel";
   panelDiv.id = `panel-${panelSpec.id}`;
+  const chartDiv = document.createElement("div");
+  chartDiv.className = "panel-chart";
+  chartDiv.id = `panel-chart-${panelSpec.id}`;
+  const change = document.createElement("div");
+  change.className = "panel-change";
+  change.id = `panel-change-${panelSpec.id}`;
+  const latestDate = document.createElement("div");
+  latestDate.className = "panel-latest-date";
+  latestDate.id = `panel-latest-date-${panelSpec.id}`;
   widgetEl.querySelector(".grid-stack-item-content").appendChild(panelDiv);
+  panelDiv.append(chartDiv, change, latestDate);
   return panelDiv;
 }

@@ -229,7 +229,157 @@ sources:
     ticker: "^GSPC"
     schedule: "*/15 16-20 * * 1-5"
 
+  - series_id: stock:SPCX
+    plugin: stock
+    ticker: SPCX
+    schedule: "*/15 16-20 * * 1-5"
+
+  - series_id: stock:INTC
+    plugin: stock
+    ticker: INTC
+    schedule: "*/15 16-20 * * 1-5"
+
+  - series_id: stock:SOX
+    plugin: stock
+    ticker: "^SOX"
+    schedule: "*/15 16-20 * * 1-5"
+
+  - series_id: stock:AMD
+    plugin: stock
+    ticker: AMD
+    schedule: "*/15 16-20 * * 1-5"
+
+  - series_id: stock:TSM
+    plugin: stock
+    ticker: TSM
+    schedule: "*/15 16-20 * * 1-5"
+
+  - series_id: stock:AVGO
+    plugin: stock
+    ticker: AVGO
+    schedule: "*/15 16-20 * * 1-5"
+
+  - series_id: stock:MSFT
+    plugin: stock
+    ticker: MSFT
+    schedule: "*/15 16-20 * * 1-5"
+
+  - series_id: stock:SMH
+    plugin: stock
+    ticker: SMH
+    schedule: "*/15 16-20 * * 1-5"
+
+  - series_id: stock:VGT
+    plugin: stock
+    ticker: VGT
+    schedule: "*/15 16-20 * * 1-5"
+
+  - series_id: stock:ORCL
+    plugin: stock
+    ticker: ORCL
+    schedule: "*/15 16-20 * * 1-5"
+
+  - series_id: stock:CRWV
+    plugin: stock
+    ticker: CRWV
+    schedule: "*/15 16-20 * * 1-5"
+
   - series_id: crypto:BTC-USD
     plugin: coinbase
     product_id: BTC-USD
     schedule: "*/15 * * * *"
+
+  - series_id: fred:PAYEMS
+    plugin: fred
+    fred_series_id: PAYEMS
+    schedule: "0 6 * * *"
+
+  - series_id: fred:USPRIV
+    plugin: fred
+    fred_series_id: USPRIV
+    schedule: "0 6 * * *"
+
+  - series_id: fred:MANEMP
+    plugin: fred
+    fred_series_id: MANEMP
+    schedule: "0 6 * * *"
+
+  - series_id: fred:ICSA
+    plugin: fred
+    fred_series_id: ICSA
+    schedule: "0 6 * * *"
+
+  - series_id: fred:CCSA
+    plugin: fred
+    fred_series_id: CCSA
+    schedule: "0 6 * * *"
+
+  - series_id: fred:JTSJOL
+    plugin: fred
+    fred_series_id: JTSJOL
+    schedule: "0 6 * * *"
+
+  - series_id: fred:JTSQUR
+    plugin: fred
+    fred_series_id: JTSQUR
+    schedule: "0 6 * * *"
+
+  - series_id: fred:JTSHIL
+    plugin: fred
+    fred_series_id: JTSHIL
+    schedule: "0 6 * * *"
+
+  - series_id: fred:JTSLDL
+    plugin: fred
+    fred_series_id: JTSLDL
+    schedule: "0 6 * * *"
+
+  - series_id: fred:IHLIDXUSTPSOFTDEVE
+    plugin: fred
+    fred_series_id: IHLIDXUSTPSOFTDEVE
+    schedule: "0 6 * * *"
+
+  - series_id: fred:RSAFS
+    plugin: fred
+    fred_series_id: RSAFS
+    schedule: "0 6 * * *"
+
+  - series_id: stock:TNX
+    plugin: stock
+    ticker: "^TNX"
+    schedule: "*/15 16-20 * * 1-5"
+
+  - series_id: stock:TYX
+    plugin: stock
+    ticker: "^TYX"
+    schedule: "*/15 16-20 * * 1-5"
+
+  - series_id: stock:IRX
+    plugin: stock
+    ticker: "^IRX"
+    schedule: "*/15 16-20 * * 1-5"
+
+  - series_id: stock:RUT
+    plugin: stock
+    ticker: "^RUT"
+    schedule: "*/15 16-20 * * 1-5"
+
+  - series_id: fred:DFII5
+    plugin: fred
+    fred_series_id: DFII5
+    schedule: "0 6 * * *"
+
+  - series_id: fred:DFII10
+    plugin: fred
+    fred_series_id: DFII10
+    schedule: "0 6 * * *"
+
+  - series_id: fred:DFII30
+    plugin: fred
+    fred_series_id: DFII30
+    schedule: "0 6 * * *"
+
+  - series_id: fred:BAMLH0A3HYC
+    plugin: fred
+    fred_series_id: BAMLH0A3HYC
+    schedule: "0 6 * * *"

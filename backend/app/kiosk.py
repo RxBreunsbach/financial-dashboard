@@ -15,6 +15,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+from app.window_layout import load_layouts
+
 FRONTEND_URL = "http://localhost:5173"
 # Lets other tools (e.g. fresh_start) recognize kiosk-launched browser windows by
 # their --user-data-dir, matched against the full process command line.
@@ -79,17 +81,31 @@ def launch_dashboards(
     browser: str = "chrome",
     width: int = 960,
     height: int = 800,
+    restore: bool = True,
 ) -> None:
-    """Opens one headerless browser window per dashboard name."""
+    """Opens one headerless browser window per dashboard name.
+
+    With `restore`, a dashboard's last reported window position/size is reused
+    (see app.window_layout); otherwise, or when none is saved, windows tile
+    left to right using `width`/`height`. The `kiosk=1` URL flag makes the page
+    report its bounds back to the backend.
+    """
     browser_path = _find_browser(browser)
+    saved = load_layouts() if restore else {}
     for index, dashboard in enumerate(dashboards):
-        url = f"{FRONTEND_URL}/?dashboard={dashboard}"
+        url = f"{FRONTEND_URL}/?dashboard={dashboard}&kiosk=1"
+        layout = saved.get(dashboard)
+        x, y, w, h = (
+            (layout.x, layout.y, layout.width, layout.height)
+            if layout
+            else (index * width, 0, width, height)
+        )
         subprocess.Popen(
             [
                 browser_path,
                 f"--app={url}",
-                f"--window-size={width},{height}",
-                f"--window-position={index * width},0",
+                f"--window-size={w},{h}",
+                f"--window-position={x},{y}",
                 "--new-window",
                 f"--user-data-dir={_profile_dir(dashboard)}",
             ]
@@ -102,11 +118,18 @@ def main() -> None:
         "dashboards", nargs="*", default=["rates"], help="Dashboard name(s) (default: rates)"
     )
     parser.add_argument("--browser", choices=["chrome", "edge"], default="chrome")
-    parser.add_argument("--width", type=int, default=960)
-    parser.add_argument("--height", type=int, default=800)
+    parser.add_argument("--width", type=int, help="Window width (ignores any remembered position/size)")
+    parser.add_argument("--height", type=int, help="Window height (ignores any remembered position/size)")
     args = parser.parse_args()
 
-    launch_dashboards(args.dashboards, args.browser, args.width, args.height)
+    explicit_size = args.width is not None or args.height is not None
+    launch_dashboards(
+        args.dashboards,
+        args.browser,
+        args.width or 960,
+        args.height or 800,
+        restore=not explicit_size,
+    )
 
 
 def _profile_dir(dashboard: str) -> str:

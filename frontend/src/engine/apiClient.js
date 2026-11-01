@@ -45,3 +45,22 @@ export async function saveDashboard(name, spec) {
   }
   return response.json();
 }
+
+/** Fetches a dashboard's documentation (dashboards/{name}.md) describing where
+ * each panel's data comes from, how it's calculated, and what it means.
+ * Throws an Error with `.status = 404` if no docs exist for this dashboard yet. */
+export async function fetchDashboardDocs(name) {
+  const response = await fetch(
+    new URL(`/dashboards/${name}/docs`, API_BASE_URL),
+  );
+  if (!response.ok) {
+    const body = await response.json().catch(() => ({}));
+    const err = new Error(
+      body.detail ||
+        `Could not load documentation for "${name}" (status ${response.status})`,
+    );
+    err.status = response.status;
+    throw err;
+  }
+  return response.json();
+}

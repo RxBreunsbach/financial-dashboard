@@ -27,6 +27,10 @@ class Source(ABC):
     `series_id`, `value`, and optionally `open, high, low, close, volume`.
     """
 
+    # How far back scheduled refreshes re-fetch. Sources whose values are dated well
+    # before they're published (e.g. monthly/quarterly releases) need a longer window.
+    lookback_days: int = 7
+
     def __init__(self, series_id: str, **params: object) -> None:
         self.series_id = series_id
         self.params = params

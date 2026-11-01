@@ -1,0 +1,89 @@
+{
+  "title": "Jobs",
+  "timeRange": "5Y",
+  "variables": [],
+  "panels": [
+    {
+      "id": "payrolls",
+      "type": "line",
+      "x": 0,
+      "y": 0,
+      "w": 6,
+      "h": 2,
+      "series": "fred:PAYEMS",
+      "title": "Nonfarm Payrolls",
+      "tooltip": "Total nonfarm payrolls, thousands of persons (monthly, seasonally adjusted)"
+    },
+    {
+      "id": "private-manuf",
+      "type": "line",
+      "x": 6,
+      "y": 0,
+      "w": 6,
+      "h": 2,
+      "series": [
+        "fred:USPRIV",
+        "fred:MANEMP"
+      ],
+      "transform": "yoy",
+      "title": "Private vs Manufacturing Employment YoY %",
+      "tooltip": "Total private payrolls and manufacturing employment, year-over-year % change"
+    },
+    {
+      "id": "claims",
+      "type": "line",
+      "x": 0,
+      "y": 2,
+      "w": 6,
+      "h": 2,
+      "series": [
+        "fred:ICSA",
+        "fred:CCSA"
+      ],
+      "transform": "rebase100",
+      "title": "Jobless Claims (rebased=100)",
+      "tooltip": "Initial and continued unemployment claims, rebased to 100 at start of range for comparability (levels differ ~8x)"
+    },
+    {
+      "id": "jolts-openings-quits",
+      "type": "line",
+      "x": 6,
+      "y": 2,
+      "w": 6,
+      "h": 2,
+      "series": [
+        "fred:JTSJOL",
+        "fred:JTSQUR"
+      ],
+      "transform": "rebase100",
+      "title": "JOLTS: Job Openings vs Quits Rate",
+      "tooltip": "Job openings level and quits rate, rebased to 100 at start of range for comparability"
+    },
+    {
+      "id": "jolts-hires-layoffs",
+      "type": "line",
+      "x": 0,
+      "y": 4,
+      "w": 6,
+      "h": 2,
+      "series": [
+        "fred:JTSHIL",
+        "fred:JTSLDL"
+      ],
+      "transform": "rebase100",
+      "title": "JOLTS: Hires vs Layoffs & Discharges",
+      "tooltip": "Hires level and layoffs/discharges level, rebased to 100 at start of range for comparability"
+    },
+    {
+      "id": "swdev-postings",
+      "type": "line",
+      "x": 6,
+      "y": 4,
+      "w": 6,
+      "h": 2,
+      "series": "fred:IHLIDXUSTPSOFTDEVE",
+      "title": "Software Dev Job Postings (Indeed)",
+      "tooltip": "Software Development job postings index on Indeed, US (Feb 1 2020 = 100)"
+    }
+  ]
+}

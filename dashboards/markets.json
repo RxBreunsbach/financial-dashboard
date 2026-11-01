@@ -11,20 +11,9 @@
       "w": 4,
       "h": 2,
       "series": "stock:SMR",
-      "title": "stock:SMR",
+      "title": "SMR",
+      "tooltip": "NuScale Power (SMR)",
       "referenceLine": 16.2
-    },
-    {
-      "id": "new-1790467459946-0",
-      "type": "line",
-      "x": 0,
-      "y": 2,
-      "w": 4,
-      "h": 2,
-      "series": "stock:GOOGL",
-      "title": "stock:GOOGL",
-      "color": "#ef4444",
-      "referenceLine": 329.91
     },
     {
       "id": "new-1790467514950-1",
@@ -34,7 +23,8 @@
       "w": 4,
       "h": 2,
       "series": "stock:URA",
-      "title": "stock:URA",
+      "title": "URA",
+      "tooltip": "Global X Uranium ETF (URA)",
       "color": "#22c55e",
       "referenceLine": 60
     },
@@ -46,19 +36,10 @@
       "w": 4,
       "h": 2,
       "series": "stock:UPS",
-      "title": "stock:UPS",
+      "title": "UPS",
+      "tooltip": "United Parcel Service (UPS)",
       "color": "#a855f7",
-      "referenceLine": 100
-    },
-    {
-      "id": "mortgage30us",
-      "type": "line",
-      "x": 4,
-      "y": 6,
-      "w": 4,
-      "h": 2,
-      "series": "fred:MORTGAGE30US",
-      "title": "30-Year Fixed Mortgage Rate"
+      "referenceLine": 85.26
     },
     {
       "id": "new-1790467723579-3",
@@ -68,7 +49,8 @@
       "w": 4,
       "h": 2,
       "series": "stock:VDC",
-      "title": "stock:VDC",
+      "title": "VDC",
+      "tooltip": "Vanguard Consumer Staples ETF (VDC)",
       "color": "#06b6d4",
       "referenceLine": 215
     },
@@ -80,7 +62,8 @@
       "w": 4,
       "h": 2,
       "series": "stock:DJI",
-      "title": "ind:DJI",
+      "title": "DJIA",
+      "tooltip": "Dow Jones Industrial Average",
       "color": "#06b6d4"
     },
     {
@@ -91,7 +74,8 @@
       "w": 4,
       "h": 2,
       "series": "stock:GSPC",
-      "title": "ind:S&P 500",
+      "title": "S&P 500",
+      "tooltip": "S&P 500 Index",
       "color": "#ef4444"
     },
     {
@@ -102,23 +86,9 @@
       "w": 4,
       "h": 2,
       "series": "stock:IXIC",
-      "title": "ind:NASDAC",
+      "title": "Nasdaq",
+      "tooltip": "Nasdaq Composite Index",
       "color": "#22c55e"
-    },
-    {
-      "id": "cpi-ppi-yoy",
-      "type": "line",
-      "x": 0,
-      "y": 6,
-      "w": 4,
-      "h": 2,
-      "series": [
-        "fred:CPIAUCSL",
-        "fred:CPILFESL",
-        "fred:PPIFIS"
-      ],
-      "transform": "yoy",
-      "title": "Price Indexes (YoY %)"
     },
     {
       "id": "new-1792400000000-0",
@@ -128,19 +98,35 @@
       "w": 4,
       "h": 2,
       "series": "stock:TAN",
-      "title": "stock:TAN",
+      "title": "TAN",
+      "tooltip": "Invesco Solar ETF (TAN)",
       "color": "#f59e0b",
       "referenceLine": 55.55
     },
     {
-      "id": "dexjpus",
+      "id": "googl",
       "type": "line",
-      "x": 8,
+      "x": 0,
+      "y": 2,
+      "w": 4,
+      "h": 2,
+      "series": "stock:GOOGL",
+      "title": "GOOGL",
+      "tooltip": "Alphabet (Google) Class A",
+      "color": "#ef4444",
+      "referenceLine": 329.91
+    },
+    {
+      "id": "rut",
+      "type": "line",
+      "x": 0,
       "y": 6,
       "w": 4,
       "h": 2,
-      "series": "fred:DEXJPUS",
-      "title": "Japanese Yen per US Dollar (JPY/USD)"
+      "series": "stock:RUT",
+      "title": "Russell 2000",
+      "tooltip": "Russell 2000 Index (small-cap)",
+      "color": "#eab308"
     }
   ]
 }

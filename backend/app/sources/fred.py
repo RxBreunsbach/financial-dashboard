@@ -17,6 +17,9 @@ INFO_URL = "https://api.stlouisfed.org/fred/series"
 class FredSource(Source):
     """Fetches a single FRED series, e.g. series_id="fred:DGS10"."""
 
+    # Monthly/quarterly series are dated at period start and published weeks to months later.
+    lookback_days = 400
+
     def _fred_series_id(self) -> str:
         return str(self.params.get("fred_series_id") or self.series_id.partition(":")[2])
 

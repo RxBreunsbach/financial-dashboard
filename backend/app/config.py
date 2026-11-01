@@ -10,6 +10,7 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 CONFIG_PATH = REPO_ROOT / "config" / "sources.yaml"
 ARCHIVE_ROOT = REPO_ROOT / "data" / "archive"
 DASHBOARDS_ROOT = REPO_ROOT / "dashboards"
+WINDOW_LAYOUT_PATH = REPO_ROOT / "data" / "window_layout.json"
 
 load_dotenv(REPO_ROOT / ".env")
 

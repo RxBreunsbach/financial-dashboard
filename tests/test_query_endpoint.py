@@ -66,6 +66,26 @@ def test_get_dashboard_missing_returns_404(client: TestClient) -> None:
     assert resp.status_code == 404
 
 
+def test_get_dashboard_docs_returns_markdown(client: TestClient, tmp_path: Path) -> None:
+    import app.main as main_module
+
+    (tmp_path / "rates.md").write_text("# Rates\n\nSome docs.\n", encoding="utf-8")
+
+    with pytest.MonkeyPatch.context() as mp:
+        mp.setattr(main_module, "DASHBOARDS_ROOT", tmp_path)
+        resp = client.get("/dashboards/rates/docs")
+
+    assert resp.status_code == 200
+    body = resp.json()
+    assert body["name"] == "rates"
+    assert "Some docs." in body["content"]
+
+
+def test_get_dashboard_docs_missing_returns_404(client: TestClient) -> None:
+    resp = client.get("/dashboards/does-not-exist/docs")
+    assert resp.status_code == 404
+
+
 def test_dashboard_path_rejects_invalid_names() -> None:
     from fastapi import HTTPException
 

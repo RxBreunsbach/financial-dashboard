@@ -17,7 +17,6 @@ from app.sources import REGISTRY
 logger = logging.getLogger(__name__)
 
 IGNORED_CONFIG_KEYS = {"plugin", "series_id", "schedule"}
-LOOKBACK_DAYS = 7  # re-fetch a rolling window so revisions/missed runs are caught, not just "today"
 
 
 def _todays_bar_is_complete(entry: dict) -> bool:
@@ -47,7 +46,7 @@ def _run_job(entry: dict) -> None:
         source = plugin_cls(series_id, **params)
 
         end = datetime.now(timezone.utc)
-        start = end - timedelta(days=LOOKBACK_DAYS)
+        start = end - timedelta(days=source.lookback_days)
         df = source.fetch_history(start, end)
 
         ArchiveWriter(ARCHIVE_ROOT).write(df)
@@ -63,7 +62,7 @@ def create_scheduler() -> BackgroundScheduler:
     The cron trigger alone only fires at its scheduled time (e.g. 6am) *while the process happens
     to be running*; any ticks missed because the backend was stopped (laptop asleep, dev server not
     running, etc.) would otherwise leave the archive stale until the next tick. The catch-up run uses
-    the same rolling LOOKBACK_DAYS window, so it's a safe no-op if nothing was actually missed.
+    the same rolling lookback window (per source), so it's a safe no-op if nothing was actually missed.
     """
     scheduler = BackgroundScheduler()
     for entry in load_sources_config():

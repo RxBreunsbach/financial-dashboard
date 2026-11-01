@@ -13,6 +13,17 @@ export const KNOWN_SERIES = [
   { id: "stock:DJI", label: "stock:DJI — Dow Jones Industrial Average" },
   { id: "stock:IXIC", label: "stock:IXIC — Nasdaq Composite" },
   { id: "stock:GSPC", label: "stock:GSPC — S&P 500" },
+  { id: "stock:SPCX", label: "stock:SPCX — SpaceX" },
+  { id: "stock:INTC", label: "stock:INTC — Intel" },
+  { id: "stock:SOX", label: "stock:SOX — Philadelphia Semiconductor Index" },
+  { id: "stock:AMD", label: "stock:AMD — Advanced Micro Devices" },
+  { id: "stock:TSM", label: "stock:TSM — Taiwan Semiconductor" },
+  { id: "stock:AVGO", label: "stock:AVGO — Broadcom" },
+  { id: "stock:MSFT", label: "stock:MSFT — Microsoft" },
+  { id: "stock:SMH", label: "stock:SMH — VanEck Semiconductor ETF" },
+  { id: "stock:VGT", label: "stock:VGT — Vanguard Information Technology ETF" },
+  { id: "stock:ORCL", label: "stock:ORCL — Oracle" },
+  { id: "stock:CRWV", label: "stock:CRWV — CoreWeave" },
   { id: "crypto:BTC-USD", label: "crypto:BTC-USD — Bitcoin" },
 
   // Other FRED rate/yield series (add a matching entry to config/sources.yaml to backfill these)

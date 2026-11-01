@@ -14,6 +14,7 @@ from pydantic import BaseModel
 from app.archive.query import ArchiveQuery, QueryError
 from app.config import ARCHIVE_ROOT, DASHBOARDS_ROOT
 from app.scheduler import create_scheduler
+from app.window_layout import WindowLayout, save_layout
 
 
 @asynccontextmanager
@@ -59,6 +60,22 @@ def get_dashboard(name: str) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def _dashboard_docs_path(name: str) -> Path:
+    if not DASHBOARD_NAME_PATTERN.match(name):
+        raise HTTPException(status_code=400, detail=f"Invalid dashboard name: {name!r}")
+    return DASHBOARDS_ROOT / f"{name}.md"
+
+
+@app.get("/dashboards/{name}/docs")
+def get_dashboard_docs(name: str) -> dict:
+    """Returns the dashboard's documentation (dashboards/{name}.md) describing
+    where each panel's data comes from, how it's calculated, and what it means."""
+    path = _dashboard_docs_path(name)
+    if not path.exists():
+        raise HTTPException(status_code=404, detail=f"No documentation found for dashboard: {name}")
+    return {"name": name, "content": path.read_text(encoding="utf-8")}
+
+
 @app.put("/dashboards/{name}")
 def save_dashboard(name: str, spec: dict = Body(...)) -> dict:
     if "panels" not in spec or not isinstance(spec["panels"], list):
@@ -67,6 +84,14 @@ def save_dashboard(name: str, spec: dict = Body(...)) -> dict:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(spec, indent=2) + "\n", encoding="utf-8")
     return spec
+
+
+@app.put("/window-layout/{name}")
+def put_window_layout(name: str, layout: WindowLayout) -> WindowLayout:
+    if not DASHBOARD_NAME_PATTERN.match(name):
+        raise HTTPException(status_code=400, detail=f"Invalid dashboard name: {name!r}")
+    save_layout(name, layout)
+    return layout
 
 
 class QueryPoint(BaseModel):

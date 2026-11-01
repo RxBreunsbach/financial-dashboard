@@ -6,9 +6,12 @@ import {
   loadDashboard,
   substituteVariables,
 } from "./engine/dashboardLoader.js";
+import { createDocsButton } from "./engine/docsModal.js";
 import { createEditMode } from "./engine/editMode.js";
 import { addPanelWidget } from "./engine/gridWidgets.js";
+import { startWindowLayoutReporting } from "./engine/kioskLayout.js";
 import { KNOWN_SERIES } from "./engine/knownSeries.js";
+import { COLOR_PALETTE } from "./engine/colorPalette.js";
 import { createTimeRangeSelector } from "./engine/timeRangeControls.js";
 import { getPanel } from "./panels/registry.js";
 import "./panels/line.js";
@@ -17,6 +20,8 @@ const REFRESH_INTERVAL_MS = 60_000; // periodically re-fetch every panel so all 
 
 const params = new URLSearchParams(window.location.search);
 const dashboardName = params.get("dashboard") || "rates";
+
+if (params.get("kiosk") === "1") startWindowLayoutReporting(dashboardName);
 
 const titleEl = document.querySelector("#app-title");
 const lastUpdatedEl = document.querySelector("#last-updated");
@@ -38,6 +43,15 @@ function formatTimestamp(date, periodAnchored) {
   });
 }
 
+/** MM/DD label; period-anchored dates use the UTC calendar day (see formatTimestamp). */
+function formatMonthDay(date, periodAnchored) {
+  return date.toLocaleDateString("en-US", {
+    month: "2-digit",
+    day: "2-digit",
+    ...(periodAnchored ? { timeZone: "UTC" } : {}),
+  });
+}
+
 /**
  * A series is "period-anchored" if consecutive points repeat the same UTC
  * time-of-day, as opposed to genuinely intraday data (e.g. crypto ticks) whose
@@ -47,6 +61,24 @@ function isPeriodAnchored(points) {
   if (points.length < 2) return false;
   const timeOfDay = (p) => p.timestamp.slice(11, 19); // "HH:MM:SS" portion of the ISO string
   return timeOfDay(points.at(-1)) === timeOfDay(points.at(-2));
+}
+
+/** Shows each series' % change from its first to last visible point; multi-series lines use the trace colors. */
+function updateChange(panelId, traces) {
+  const el = document.getElementById(`panel-change-${panelId}`);
+  el.replaceChildren();
+  const multi = traces.length > 1;
+  el.classList.toggle("multi", multi);
+  traces.forEach((trace, i) => {
+    const first = trace.points[0]?.value;
+    const last = trace.points.at(-1)?.value;
+    if (trace.points.length < 2 || !first || last == null) return;
+    const pct = ((last - first) / Math.abs(first)) * 100;
+    const line = document.createElement("div");
+    line.textContent = `${pct >= 0 ? "+" : ""}${pct.toFixed(2)}%`;
+    if (multi) line.style.color = COLOR_PALETTE[i % COLOR_PALETTE.length].value;
+    el.appendChild(line);
+  });
 }
 
 const KNOWN_SERIES_LABELS = new Map(KNOWN_SERIES.map((s) => [s.id, s.label]));
@@ -156,24 +188,30 @@ async function main() {
         null,
       );
     if (latestByTrace) {
-      panelLatestTimestamps.set(panelSpec.id, {
+      const latest = {
         date: new Date(latestByTrace.timestamp),
         periodAnchored: latestByTrace.periodAnchored,
-      });
+      };
+      panelLatestTimestamps.set(panelSpec.id, latest);
+      document.getElementById(`panel-latest-date-${panelSpec.id}`).textContent =
+        formatMonthDay(latest.date, latest.periodAnchored);
     } else {
       panelLatestTimestamps.delete(panelSpec.id);
+      document.getElementById(`panel-latest-date-${panelSpec.id}`).textContent =
+        "";
     }
     updateLastUpdatedDisplay();
 
-    destroyPanel(panelSpec.id);
+    updateChange(panelSpec.id, traces);(panelSpec.id);
 
-    const el = document.getElementById(`panel-${panelSpec.id}`);
+    const el = document.getElementById(`panel-chart-${panelSpec.id}`);
     const panelModule = getPanel(panelSpec.type);
     const instance = panelModule.render(
       el,
       { traces },
       {
         title: panelSpec.title,
+        tooltip: panelSpec.tooltip,
         color: panelSpec.color,
         referenceLine: panelSpec.referenceLine,
       },
@@ -209,6 +247,8 @@ async function main() {
     },
   );
 
+  createDocsButton(controlsEl, dashboardName);
+
   createEditMode({
     grid,
     spec,
@@ -232,7 +272,7 @@ function reportError(err) {
 
 function showPanelError(panelId, err) {
   console.error(err);
-  const el = document.getElementById(`panel-${panelId}`);
+  const el = document.getElementById(`panel-chart-${panelId}`);
   if (el) el.textContent = `Error: ${err.message}`;
 }
 
