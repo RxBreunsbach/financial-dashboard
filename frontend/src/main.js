@@ -8,7 +8,8 @@ import {
 } from "./engine/dashboardLoader.js";
 import { createDocsButton } from "./engine/docsModal.js";
 import { createEditMode } from "./engine/editMode.js";
-import { addPanelWidget } from "./engine/gridWidgets.js";
+import { addPanelWidget, GRID_COLUMNS, GRID_SCALE } from "./engine/gridWidgets.js";
+import { setDashboardIdentity } from "./engine/favicon.js";
 import { startWindowLayoutReporting } from "./engine/kioskLayout.js";
 import { KNOWN_SERIES } from "./engine/knownSeries.js";
 import { COLOR_PALETTE } from "./engine/colorPalette.js";
@@ -88,43 +89,65 @@ function traceLabel(expr) {
   return KNOWN_SERIES_LABELS.get(expr) || expr;
 }
 
+// Dashboard JSON stores panel x/y/w/h pre-multiplied by GRID_SCALE (see
+// gridWidgets.js) so resize/drag snaps to much finer increments than a plain
+// 12-column/few-row grid would allow, without changing any panel's actual
+// on-screen size or position.
 const GRID_MARGIN = 8;
-const ROWS_VISIBLE = 2;
-const SIZE_BOOST = 1.05; // tested as comfortably fitting with a bit of room to spare
 
-/**
- * Sizes grid rows so that ROWS_VISIBLE rows of panels fill the browser's actual
- * visible height (accounting for the header and Chrome's own chrome/toolbars,
- * which shrink window.innerHeight rather than the page's CSS viewport).
- */
-function computeCellHeight(panelHeightUnits) {
+/** Browser's actual visible height available for the grid (window.innerHeight
+ * minus the header and Chrome's own chrome/toolbars, which shrink
+ * window.innerHeight rather than the page's CSS viewport). */
+function availableGridHeight() {
   const headerHeight = document.querySelector("header").offsetHeight;
   const gridPadding = 16; // #grid has 0.5rem padding on top and bottom
-  const availableHeight = window.innerHeight - headerHeight - gridPadding;
-  const totalUnits = panelHeightUnits * ROWS_VISIBLE;
-  const totalMargins = GRID_MARGIN * (ROWS_VISIBLE + 1);
-  return Math.max(
-    40,
-    Math.floor(((availableHeight - totalMargins) / totalUnits) * SIZE_BOOST),
+  return window.innerHeight - headerHeight - gridPadding;
+}
+
+/**
+ * Sizes grid rows so the dashboard's actual rendered layout height fills the
+ * browser's visible height exactly, instead of overflowing past the screen.
+ * GridStack packs panels into an irregular masonry layout, so the number of
+ * vertical margin gaps a given dashboard's rows actually need isn't known
+ * ahead of time - it depends on how panels of different heights happen to
+ * stack in each column. Rather than guessing that count, this measures the
+ * grid's real rendered height at a trial cellHeight and solves for the
+ * cellHeight that hits availableHeight exactly, since rendered height is an
+ * affine function of cellHeight (height = cellHeight * totalGridUnits +
+ * fixedMarginPixels, where fixedMarginPixels only depends on the layout, not
+ * on cellHeight).
+ */
+function fitCellHeightToScreen(grid, gridEl, totalGridUnits) {
+  const trialCellHeight = 40;
+  grid.cellHeight(trialCellHeight);
+  const marginPixels = gridEl.scrollHeight - trialCellHeight * totalGridUnits;
+  const finalCellHeight = Math.max(
+    20,
+    Math.floor((availableGridHeight() - marginPixels) / totalGridUnits),
   );
+  grid.cellHeight(finalCellHeight);
 }
 
 async function main() {
   const { spec, variables } = await loadDashboard(dashboardName);
   titleEl.textContent = spec.title;
+  setDashboardIdentity(spec.title);
 
-  const panelHeightUnits = Math.max(4, ...spec.panels.map((p) => p.h || 4));
+  const totalGridUnits = Math.max(
+    4 * GRID_SCALE,
+    ...spec.panels.map((p) => (p.y || 0) + (p.h || 4 * GRID_SCALE)),
+  );
   const grid = GridStack.init(
     {
-      column: 12,
-      cellHeight: computeCellHeight(panelHeightUnits),
+      column: GRID_COLUMNS,
       margin: GRID_MARGIN,
+      // Without this, GridStack CSS-transitions position/size changes, so the
+      // synchronous scrollHeight read in fitCellHeightToScreen below would
+      // measure a mid-transition value instead of the final layout.
+      animate: false,
     },
     gridEl,
   );
-  window.addEventListener("resize", () => {
-    grid.cellHeight(computeCellHeight(panelHeightUnits));
-  });
   const instances = new Map();
   const renderTokens = new Map();
   const panelLatestTimestamps = new Map();
@@ -133,6 +156,10 @@ async function main() {
   for (const panelSpec of spec.panels) {
     addPanelWidget(grid, panelSpec);
   }
+  fitCellHeightToScreen(grid, gridEl, totalGridUnits);
+  window.addEventListener("resize", () => {
+    fitCellHeightToScreen(grid, gridEl, totalGridUnits);
+  });
 
   function updateLastUpdatedDisplay() {
     let latest = null;

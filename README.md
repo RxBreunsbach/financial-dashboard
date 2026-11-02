@@ -21,6 +21,7 @@ A personal dashboard for visualizing current and historical financial data (stoc
 | Series/schedule config | `config/sources.yaml`                                           |
 | Data archive (output)  | `data/archive/<source>/<series>/<YYYY-MM>.parquet` (gitignored) |
 | Dashboard specs        | `dashboards/*.json`                                             |
+| Dashboard docs         | `dashboards/*.md` (optional, per-dashboard)                     |
 | Frontend engine        | `frontend/src/engine/`                                          |
 | Frontend panel types   | `frontend/src/panels/`                                          |
 | Secrets                | `.env` (gitignored, see `.env.example`)                         |
@@ -28,12 +29,14 @@ A personal dashboard for visualizing current and historical financial data (stoc
 
 ## API Endpoints
 
-| Endpoint                 | Description                                              |
-| ------------------------ | -------------------------------------------------------- |
-| `GET /health`            | Liveness check                                           |
-| `GET /query`             | `series`, `range`, `transform` params → resampled points |
-| `GET /dashboards/{name}` | Load a dashboard spec from `dashboards/{name}.json`      |
-| `PUT /dashboards/{name}` | Save a dashboard spec to `dashboards/{name}.json`        |
+| Endpoint                      | Description                                                    |
+| ------------------------------ | ---------------------------------------------------------------- |
+| `GET /health`                 | Liveness check                                                  |
+| `GET /query`                  | `series`, `range`, `transform` params → resampled points        |
+| `GET /dashboards/{name}`      | Load a dashboard spec from `dashboards/{name}.json`             |
+| `PUT /dashboards/{name}`      | Save a dashboard spec to `dashboards/{name}.json`               |
+| `GET /dashboards/{name}/docs` | Load a dashboard's documentation from `dashboards/{name}.md`    |
+| `PUT /window-layout/{name}`   | Save a kiosk window's reported position/size (see Kiosk Mode)   |
 
 ## Requirements
 
@@ -81,7 +84,7 @@ cd frontend
 npm run dev
 ```
 
-Visit `http://localhost:5173/?dashboard=rates` or `http://localhost:5173/?dashboard=markets` to view the sample dashboards.
+Visit `http://localhost:5173/?dashboard=rates` to view the sample dashboards (`rates`, `markets`, `jobs`, `ai` — see `dashboards/*.json`). Each dashboard can have an optional `dashboards/{name}.md` file with notes on where its panels' data comes from and how it's calculated; if present, it's shown via the "Docs" button in the dashboard's header.
 
 ### Kiosk Mode
 

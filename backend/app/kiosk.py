@@ -86,19 +86,26 @@ def launch_dashboards(
     """Opens one headerless browser window per dashboard name.
 
     With `restore`, a dashboard's last reported window position/size is reused
-    (see app.window_layout); otherwise, or when none is saved, windows tile
-    left to right using `width`/`height`. The `kiosk=1` URL flag makes the page
-    report its bounds back to the backend.
+    (see app.window_layout); otherwise, or when none is saved, windows stack
+    at the primary monitor's origin using `width`/`height`. Tiling them left to
+    right by index used to be the default, but on multi-monitor setups that
+    assumes a single wide contiguous span starting at x=0, which can place
+    later windows off the edge of every connected display (invisible, though
+    still alt-tabbable) depending on how monitors are actually arranged.
+    Stacking at (0, 0) guarantees every window launches fully on-screen; the
+    user alt-tabs between them and drags each into place once, after which
+    the `kiosk=1` URL flag (making the page report its bounds back to the
+    backend) persists the corrected layout for future launches.
     """
     browser_path = _find_browser(browser)
     saved = load_layouts() if restore else {}
-    for index, dashboard in enumerate(dashboards):
+    for dashboard in dashboards:
         url = f"{FRONTEND_URL}/?dashboard={dashboard}&kiosk=1"
         layout = saved.get(dashboard)
         x, y, w, h = (
             (layout.x, layout.y, layout.width, layout.height)
             if layout
-            else (index * width, 0, width, height)
+            else (0, 0, width, height)
         )
         subprocess.Popen(
             [

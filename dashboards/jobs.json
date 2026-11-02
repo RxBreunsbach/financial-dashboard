@@ -8,8 +8,8 @@
       "type": "line",
       "x": 0,
       "y": 0,
-      "w": 6,
-      "h": 2,
+      "w": 24,
+      "h": 8,
       "series": "fred:PAYEMS",
       "title": "Nonfarm Payrolls",
       "tooltip": "Total nonfarm payrolls, thousands of persons (monthly, seasonally adjusted)"
@@ -17,10 +17,10 @@
     {
       "id": "private-manuf",
       "type": "line",
-      "x": 6,
+      "x": 24,
       "y": 0,
-      "w": 6,
-      "h": 2,
+      "w": 24,
+      "h": 8,
       "series": [
         "fred:USPRIV",
         "fred:MANEMP"
@@ -33,9 +33,9 @@
       "id": "claims",
       "type": "line",
       "x": 0,
-      "y": 2,
-      "w": 6,
-      "h": 2,
+      "y": 8,
+      "w": 24,
+      "h": 8,
       "series": [
         "fred:ICSA",
         "fred:CCSA"
@@ -47,10 +47,10 @@
     {
       "id": "jolts-openings-quits",
       "type": "line",
-      "x": 6,
-      "y": 2,
-      "w": 6,
-      "h": 2,
+      "x": 24,
+      "y": 8,
+      "w": 24,
+      "h": 8,
       "series": [
         "fred:JTSJOL",
         "fred:JTSQUR"
@@ -63,9 +63,9 @@
       "id": "jolts-hires-layoffs",
       "type": "line",
       "x": 0,
-      "y": 4,
-      "w": 6,
-      "h": 2,
+      "y": 16,
+      "w": 24,
+      "h": 8,
       "series": [
         "fred:JTSHIL",
         "fred:JTSLDL"
@@ -77,10 +77,10 @@
     {
       "id": "swdev-postings",
       "type": "line",
-      "x": 6,
-      "y": 4,
-      "w": 6,
-      "h": 2,
+      "x": 24,
+      "y": 16,
+      "w": 24,
+      "h": 8,
       "series": "fred:IHLIDXUSTPSOFTDEVE",
       "title": "Software Dev Job Postings (Indeed)",
       "tooltip": "Software Development job postings index on Indeed, US (Feb 1 2020 = 100)"

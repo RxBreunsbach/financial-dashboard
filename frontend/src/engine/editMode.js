@@ -1,6 +1,6 @@
 import { saveDashboard } from "./apiClient.js";
 import { COLOR_PALETTE } from "./colorPalette.js";
-import { addPanelWidget } from "./gridWidgets.js";
+import { addPanelWidget, GRID_SCALE } from "./gridWidgets.js";
 import { KNOWN_SERIES } from "./knownSeries.js";
 
 let newPanelCounter = 0;
@@ -221,8 +221,8 @@ export function createEditMode({
       type: "line",
       x: 0,
       y: 0,
-      w: 4,
-      h: 4,
+      w: 4 * GRID_SCALE,
+      h: 4 * GRID_SCALE,
       series: "",
       title: "New panel",
     };
