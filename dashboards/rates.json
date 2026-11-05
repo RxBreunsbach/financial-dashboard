@@ -6,10 +6,10 @@
     {
       "id": "spread",
       "type": "line",
-      "x": 0,
-      "y": 9,
+      "x": 16,
+      "y": 13,
       "w": 16,
-      "h": 8,
+      "h": 6,
       "series": "fred:DCOILWTICO",
       "title": "WTI Crude $/bbl",
       "tooltip": "WTI Crude Oil, $ per barrel"
@@ -20,7 +20,7 @@
       "x": 0,
       "y": 0,
       "w": 16,
-      "h": 9,
+      "h": 6,
       "series": [
         "fred:DGS10",
         "fred:DGS2",
@@ -91,10 +91,10 @@
     {
       "id": "dexjpus",
       "type": "line",
-      "x": 16,
-      "y": 13,
+      "x": 0,
+      "y": 6,
       "w": 16,
-      "h": 6,
+      "h": 7,
       "series": "fred:DEXJPUS",
       "title": "Yen per $$$",
       "tooltip": "Japanese Yen per US Dollar (JPY/USD)",
@@ -109,15 +109,16 @@
       "h": 6,
       "series": "fred:RSAFS",
       "title": "Retail Sales",
-      "tooltip": "Advance Retail Sales: Retail Trade and Food Services, $ millions (monthly, seasonally adjusted)"
+      "tooltip": "Advance Retail Sales: Retail Trade and Food Services, $ millions (monthly, seasonally adjusted)",
+      "logScale": true
     },
     {
       "id": "irx",
       "type": "line",
       "x": 0,
-      "y": 17,
+      "y": 13,
       "w": 16,
-      "h": 8,
+      "h": 6,
       "series": [
         "stock:IRX",
         "fred:DGS3MO"

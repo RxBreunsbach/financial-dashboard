@@ -107,7 +107,7 @@ function render(el, data, options = {}) {
       plot_bgcolor: "transparent",
       font: { color: "#cfd3da", size: 9.35 },
       xaxis: { gridcolor: "#2a2f37", tickfont: { size: 7.956 } },
-      yaxis: { gridcolor: "#2a2f37" },
+      yaxis: { gridcolor: "#2a2f37", type: options.logScale ? "log" : "linear" },
     },
     { responsive: true, displayModeBar: false },
   );

@@ -44,6 +44,13 @@ function formatTimestamp(date, periodAnchored) {
   });
 }
 
+/** e.g. "10:08AM" - no space before AM/PM, to keep the header's "as of" line compact. */
+function formatRefreshTime(date) {
+  return date
+    .toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" })
+    .replace(" ", "");
+}
+
 /** MM/DD label; period-anchored dates use the UTC calendar day (see formatTimestamp). */
 function formatMonthDay(date, periodAnchored) {
   return date.toLocaleDateString("en-US", {
@@ -167,7 +174,7 @@ async function main() {
       if (!latest || entry.date > latest.date) latest = entry;
     }
     lastUpdatedEl.textContent = latest
-      ? `as of ${formatTimestamp(latest.date, latest.periodAnchored)}`
+      ? `as of ${formatTimestamp(latest.date, latest.periodAnchored)} -- ${formatRefreshTime(new Date())}`
       : "";
   }
 
@@ -241,6 +248,7 @@ async function main() {
         tooltip: panelSpec.tooltip,
         color: panelSpec.color,
         referenceLine: panelSpec.referenceLine,
+        logScale: panelSpec.logScale,
       },
     );
     instances.set(panelSpec.id, instance);

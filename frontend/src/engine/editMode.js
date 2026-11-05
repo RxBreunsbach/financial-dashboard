@@ -57,7 +57,11 @@ export function createEditMode({
     <button type="button" data-action="save">Save</button>
     <span class="edit-status"></span>
   `;
-  controlsEl.insertAdjacentElement("afterend", toolbar);
+  // Inserted after <header> (not after controlsEl, which is a child *of*
+  // header) so the toolbar/editor form become their own full-width rows
+  // below the header instead of being squeezed into its flex row and
+  // overflowing off the right edge of the screen.
+  document.querySelector("header").insertAdjacentElement("afterend", toolbar);
 
   const editorForm = document.createElement("form");
   editorForm.className = "panel-editor hidden";
@@ -81,6 +85,7 @@ export function createEditMode({
     <label>Transform <input name="transform" placeholder="none" /></label>
     <label>Time range <input name="timeRange" placeholder="(uses global range)" /></label>
     <label>Reference line <input name="referenceLine" type="number" step="any" placeholder="e.g. purchase price" /></label>
+    <label class="checkbox"><input name="logScale" type="checkbox" /> Log scale</label>
     <div class="color-swatches" role="group" aria-label="Line color">
       ${COLOR_PALETTE.map(
         (c) =>
@@ -119,6 +124,7 @@ export function createEditMode({
       editorForm.elements.transform.value = panelSpec.transform ?? "";
       editorForm.elements.timeRange.value = panelSpec.timeRange ?? "";
       editorForm.elements.referenceLine.value = panelSpec.referenceLine ?? "";
+      editorForm.elements.logScale.checked = Boolean(panelSpec.logScale);
       const activeColor = panelSpec.color || COLOR_PALETTE[0].value;
       for (const swatch of colorSwatches) {
         swatch.classList.toggle(
@@ -189,6 +195,7 @@ export function createEditMode({
     panelSpec.referenceLine = editorForm.elements.referenceLine.value
       ? Number(editorForm.elements.referenceLine.value)
       : undefined;
+    panelSpec.logScale = editorForm.elements.logScale.checked || undefined;
 
     if (hasValidSeries(panelSpec.series)) {
       renderPanel(panelSpec).catch((err) => {
@@ -268,6 +275,11 @@ export function createEditMode({
     grid.setStatic(!editing);
     toggleButton.textContent = editing ? "Done" : "Edit";
     toolbar.classList.toggle("hidden", !editing);
+    // The time-range selector isn't useful while editing panel layout/fields,
+    // and competes for space in the header's single row with the Edit toggle.
+    document
+      .querySelector(".time-range-selector")
+      ?.classList.toggle("hidden", editing);
     if (!editing) setSelected(null);
   });
 }
