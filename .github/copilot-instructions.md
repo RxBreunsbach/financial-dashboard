@@ -50,7 +50,7 @@ Parquet files partitioned as `data/archive/<source>/<series>/<YYYY-MM>.parquet`,
 
 ## Query API
 
-`/query` accepts: series ids (including expressions like `fred:DGS10 - fred:DGS2`), time range (1D, 1W, 1M, YTD, 1Y, 5Y, Max or explicit dates), optional transform (`none`, `pct_change`, `yoy`, `rebase100`, `ma:<n>`, `ratio`, `rolling_corr:<n>`), and returns data auto-resampled to roughly 1,000-2,000 points using DuckDB `time_bucket`. Mixed-frequency series align with forward-fill when requested.
+`/query` accepts: series ids (including expressions like `fred:DGS10 - fred:DGS2`), time range (1D, 1W, 1M, 3M, 6M, YTD, 1Y, 5Y, Max or explicit dates), optional transform (`none`, `pct_change`, `yoy`, `rebase100`, `ma:<n>`, `ratio`, `rolling_corr:<n>`), and returns data auto-resampled to roughly 1,000-2,000 points using DuckDB `time_bucket`. Mixed-frequency series align with forward-fill when requested.
 
 ## Dashboard spec (dashboards/\*.json)
 

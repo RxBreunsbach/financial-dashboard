@@ -47,7 +47,11 @@ class CoinbaseSource(Source):
         resp.raise_for_status()
         rows = resp.json()
         if not rows:
-            return pd.DataFrame(columns=OHLCV_COLUMNS)
+            # Keep "timestamp" typed as datetime (not object) so it concatenates cleanly
+            # with non-empty chunks, e.g. when a product has no trades yet for this range.
+            empty = pd.DataFrame(columns=OHLCV_COLUMNS)
+            empty["timestamp"] = pd.to_datetime(empty["timestamp"], utc=True)
+            return empty
 
         df = pd.DataFrame(rows, columns=["time", "low", "high", "open", "close", "volume"])
         df["timestamp"] = pd.to_datetime(df["time"], unit="s", utc=True)

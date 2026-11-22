@@ -24,7 +24,9 @@ export const KNOWN_SERIES = [
   { id: "stock:VGT", label: "stock:VGT — Vanguard Information Technology ETF" },
   { id: "stock:ORCL", label: "stock:ORCL — Oracle" },
   { id: "stock:CRWV", label: "stock:CRWV — CoreWeave" },
+  { id: "stock:VIX", label: "stock:VIX — CBOE Volatility Index" },
   { id: "crypto:BTC-USD", label: "crypto:BTC-USD — Bitcoin" },
+  { id: "crypto:FIL-USD", label: "crypto:FIL-USD — Filecoin" },
 
   // Other FRED rate/yield series (add a matching entry to config/sources.yaml to backfill these)
   { id: "fred:DGS1MO", label: "fred:DGS1MO — 1-Month Treasury Yield" },

@@ -1,6 +1,7 @@
 {
   "title": "AI",
   "timeRange": "1M",
+  "showDailyChange": true,
   "variables": [],
   "panels": [
     {
@@ -24,7 +25,8 @@
       "h": 5,
       "series": "stock:SPCX",
       "title": "SpaceX",
-      "tooltip": "SpaceX (Space Exploration Technologies)"
+      "tooltip": "SpaceX (Space Exploration Technologies)",
+      "referenceLine": 135
     },
     {
       "id": "intc",
@@ -95,15 +97,15 @@
       "tooltip": "Microsoft"
     },
     {
-      "id": "smh",
+      "id": "aapl",
       "type": "line",
       "x": 32,
       "y": 10,
       "w": 16,
       "h": 5,
-      "series": "stock:SMH",
-      "title": "SMH Semi ETF",
-      "tooltip": "VanEck Semiconductor ETF (SMH)"
+      "series": "stock:AAPL",
+      "title": "Apple",
+      "tooltip": "Apple Inc. (AAPL)"
     },
     {
       "id": "vgt",
@@ -114,20 +116,19 @@
       "h": 5,
       "series": "stock:VGT",
       "title": "VGT Tech ETF",
-      "tooltip": "Vanguard Information Technology ETF (VGT)"
+      "tooltip": "Vanguard Information Technology ETF (VGT)",
+      "referenceLine": 100
     },
     {
-      "id": "googl",
+      "id": "vrt",
       "type": "line",
       "x": 16,
       "y": 15,
       "w": 16,
       "h": 5,
-      "series": "stock:GOOGL",
-      "title": "GOOGL",
-      "tooltip": "Alphabet (Google) Class A",
-      "color": "#ef4444",
-      "referenceLine": 329.91
+      "series": "stock:VRT",
+      "title": "Vertiv",
+      "tooltip": "Vertiv Holdings Co (VRT) - data center power and cooling infrastructure"
     },
     {
       "id": "orcl",

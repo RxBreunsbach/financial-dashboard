@@ -11,7 +11,7 @@ from fastapi import Body, FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
-from app.archive.query import ArchiveQuery, QueryError
+from app.archive.query import ArchiveQuery, QueryError, resolve_time_range
 from app.config import ARCHIVE_ROOT, DASHBOARDS_ROOT
 from app.scheduler import create_scheduler
 from app.window_layout import WindowLayout, save_layout
@@ -104,13 +104,19 @@ class QueryResponse(BaseModel):
     range: str
     transform: str
     points: list[QueryPoint]
+    # Start of the requested time range (resolved from `range`), and the earliest
+    # timestamp the archive actually has for this series/expression, so the frontend
+    # can tell whether `points` is genuinely truncated by how far back the archive
+    # goes (e.g. a recently-added source) rather than just sampling-period alignment.
+    requested_start: str
+    earliest_available: str | None
 
 
 @app.get("/query", response_model=QueryResponse)
 def query(
     series: str = Query(..., description="Series id or expression, e.g. 'fred:DGS10 - fred:DGS2'"),
     time_range: str = Query(
-        "1Y", alias="range", description="1D, 1W, 1M, YTD, 1Y, 5Y, Max, or 'start:end' ISO dates"
+        "1Y", alias="range", description="1D, 1W, 1M, 3M, 6M, YTD, 1Y, 5Y, Max, or 'start:end' ISO dates"
     ),
     transform: str = Query("none", description="none, pct_change, yoy, rebase100, ma:<n>, ratio, rolling_corr:<n>"),
 ) -> QueryResponse:
@@ -118,4 +124,13 @@ def query(
         points = archive_query.run(series, time_range, transform)
     except QueryError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
-    return QueryResponse(series=series, range=time_range, transform=transform, points=points)
+    requested_start, _ = resolve_time_range(time_range)
+    earliest_available = archive_query.earliest_available(series)
+    return QueryResponse(
+        series=series,
+        range=time_range,
+        transform=transform,
+        points=points,
+        requested_start=requested_start.isoformat(),
+        earliest_available=earliest_available.isoformat() if earliest_available else None,
+    )

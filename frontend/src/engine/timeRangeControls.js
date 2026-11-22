@@ -1,4 +1,4 @@
-export const TIME_RANGES = ["1D", "1W", "1M", "YTD", "1Y", "5Y", "Max"];
+export const TIME_RANGES = ["1D", "1W", "1M", "3M", "6M", "YTD", "1Y", "5Y", "Max"];
 
 /**
  * Renders a global time-range selector into `container` and calls `onChange(range)`

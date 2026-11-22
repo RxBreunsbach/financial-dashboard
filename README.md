@@ -7,7 +7,7 @@ A personal dashboard for visualizing current and historical financial data (stoc
 1. **Collect** — Source plugins (`backend/app/sources/`) fetch historical data (FRED, Yahoo Finance, Coinbase); a background scheduler (`backend/app/scheduler.py`) periodically re-fetches each series per its cron schedule in `config/sources.yaml` (crypto every 15 minutes, FRED/stocks daily).
 2. **Archive** — Every fetched row is appended to a permanent, source-agnostic Parquet archive; raw data is never modified or deleted.
 3. **Query** — The `/query` API reads the archive with DuckDB, evaluates series expressions (e.g. `fred:DGS10 - fred:DGS2`), applies optional transforms, and resamples to a chart-friendly number of points.
-4. **Visualize** — The frontend loads a dashboard spec (JSON) and renders each panel (Plotly line charts) in a `gridstack.js` grid layout, polling `/query` for every panel on a fixed interval so all panels refresh together.
+4. **Visualize** — The frontend loads a dashboard spec (JSON) and renders each panel (Plotly line charts, or a Plotly yield-curve snapshot panel) in a `gridstack.js` grid layout, polling `/query` for every panel on a fixed interval so all panels refresh together.
 5. **Edit** — An in-browser edit mode lets you drag/resize panels, add/remove/edit panels, and save the layout back to the dashboard's JSON file.
 
 ## File Locations
@@ -84,7 +84,7 @@ cd frontend
 npm run dev
 ```
 
-Visit `http://localhost:5173/?dashboard=rates` to view the sample dashboards (`rates`, `markets`, `jobs`, `ai` — see `dashboards/*.json`). Each dashboard can have an optional `dashboards/{name}.md` file with notes on where its panels' data comes from and how it's calculated; if present, it's shown via the "Docs" button in the dashboard's header.
+Visit `http://localhost:5173/?dashboard=rates` to view the sample dashboards (`rates`, `markets`, `jobs`, `ai`, `invesco-solar` — see `dashboards/*.json`). Each dashboard can have an optional `dashboards/{name}.md` file with notes on where its panels' data comes from and how it's calculated; if present, it's shown via the "Docs" button in the dashboard's header.
 
 ### Kiosk Mode
 

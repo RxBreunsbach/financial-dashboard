@@ -10,7 +10,7 @@ mirror a FRED series from a second provider). All are refreshed per
 
 ## Panels
 
-### SOFR, 3M, 10Y, 30Y
+### SOFR/3M/10Y/30Y
 - **Series:** `fred:DGS10`, `fred:DGS2`, `fred:DGS3MO`, `fred:DGS30`,
   `fred:SOFR`
 - **Transform:** none (raw %)
@@ -27,7 +27,7 @@ mirror a FRED series from a second provider). All are refreshed per
   Japan, and the EU. Positive values mean a trade deficit with that partner
   (imports exceed exports).
 
-### CPI / PPI YoY %
+### CPI/PPI YoY%
 - **Series:** `fred:CPIAUCSL` (CPI, all items), `fred:CPILFESL` (core CPI, ex
   food & energy), `fred:PPIFIS` (Producer Price Index)
 - **Transform:** `yoy` (year-over-year % change)
@@ -40,16 +40,19 @@ mirror a FRED series from a second provider). All are refreshed per
 - **Transform:** none (raw %, weekly)
 - **What it shows:** Freddie Mac's average 30-year fixed mortgage rate.
 
-### WTI Crude $/bbl
-- **Series:** `fred:DCOILWTICO`
-- **Transform:** none (raw $/barrel)
+### Existing Home Sales
+- **Series:** `fred:EXHOSLUSM495S`
+- **Transform:** none (raw thousands of units, seasonally adjusted annual rate)
+- **What it shows:** Existing-home sales (single-family homes, condos, and
+  co-ops) from the National Association of Realtors, a leading indicator of
+  housing-market activity and mortgage demand.
 
 ### Diesel
 - **Series:** `fred:GASDESW * 42`
 - **Transform:** none (expression: per-gallon price × 42 gallons/barrel)
 - **What it shows:** US ultra-low-sulfur diesel retail price, converted from
   FRED's native per-gallon quote to a $/barrel figure for comparability with
-  the WTI Crude panel.
+  crude oil prices.
 
 ### Yen per $$$
 - **Series:** `fred:DEXJPUS`
@@ -57,11 +60,14 @@ mirror a FRED series from a second provider). All are refreshed per
 
 ### Retail Sales
 - **Series:** `fred:RSAFS`
-- **Transform:** none (raw $ millions)
+- **Transform:** none (raw $ millions, plotted on a **log scale** y-axis)
 - **What it shows:** Advance Retail Sales: Retail Trade and Food Services, a
-  monthly read on consumer spending.
+  monthly read on consumer spending. Log scale makes the *rate* of growth
+  visually comparable across the chart regardless of the absolute level at
+  the time, and keeps the line's slope meaningful when zoomed out to longer
+  ranges (e.g. 5Y/Max) where the series has grown substantially.
 
-### 13-Week T-Bill Yield vs FRED DGS3MO
+### IRX vs DGS3MO
 - **Series:** `stock:IRX` (`^IRX`, Yahoo Finance), `fred:DGS3MO`
 - **Transform:** none (raw %)
 - **What it shows:** A cross-source sanity check between Yahoo Finance's
@@ -78,7 +84,7 @@ mirror a FRED series from a second provider). All are refreshed per
   and already quoted as yield-to-maturity — which is why a similar
   comparison on a coupon security would show only a few basis points of gap.
 
-### Breakeven Inflation Rate
+### Inflation Expectations
 - **Series:** `fred:DGS5 - fred:DFII5`, `fred:DGS10 - fred:DFII10`,
   `fred:DGS30 - fred:DFII30`
 - **Transform:** none (expression: nominal yield minus TIPS/real yield, same
@@ -92,7 +98,7 @@ mirror a FRED series from a second provider). All are refreshed per
   the same pattern as the dashboard's "Balance of Trade" panel — no new
   source or backfill needed.
 
-### CCC & Below High-Yield OAS
+### CCC Credit Risk
 - **Series:** `fred:BAMLH0A3HYC`
 - **Transform:** none (raw %, option-adjusted spread over Treasuries)
 - **What it shows:** Credit-risk compensation demanded for the riskiest
@@ -100,6 +106,25 @@ mirror a FRED series from a second provider). All are refreshed per
   signals rising perceived default risk at the bottom of the credit
   spectrum — often an earlier/sharper warning sign than broader credit
   indices.
+
+### Yield Curve
+- **Type:** `yieldcurve` (not `line` - see below)
+- **Series:** `fred:DGS1MO`, `fred:DGS3MO`, `fred:DGS6MO`, `fred:DGS1`,
+  `fred:DGS2`, `fred:DGS5`, `fred:DGS7`, `fred:DGS10`, `fred:DGS20`,
+  `fred:DGS30`, paired 1:1 with `maturityLabels: ["1M", "3M", "6M", "1Y",
+  "2Y", "5Y", "7Y", "10Y", "20Y", "30Y"]`
+- **Transform:** none (raw %); `timeRange: "1M"` is set on the panel itself
+  (independent of the dashboard's global time-range selector), since only
+  the latest value of each series is used
+- **What it shows:** The current Treasury par yield curve - yield plotted
+  against maturity, not calendar time, unlike every other panel on this
+  dashboard. The `yieldcurve` panel type (`frontend/src/panels/yieldcurve.js`)
+  takes only the *last* point of each trace, rather than the line panel's
+  full time series. It also shows the 10Y-2Y spread (e.g. "10Y–2Y: +0.32%")
+  in the panel's %-change overlay slot, colored red when inverted (10Y
+  yield below 2Y) - the classic recession-watch signal. No new data source
+  was needed: all ten maturities were already being archived for other
+  panels on this dashboard.
 
 ## Notes
 - Panels comparing a `stock:` ticker against a `fred:` series exist as

@@ -1,6 +1,7 @@
 {
   "title": "Markets",
   "timeRange": "1M",
+  "showDailyChange": true,
   "variables": [],
   "panels": [
     {
@@ -13,7 +14,7 @@
       "series": "stock:SMR",
       "title": "SMR",
       "tooltip": "NuScale Power (SMR)",
-      "referenceLine": 16.2
+      "referenceLine": 15.11
     },
     {
       "id": "new-1790467514950-1",
@@ -101,7 +102,7 @@
       "title": "TAN",
       "tooltip": "Invesco Solar ETF (TAN)",
       "color": "#f59e0b",
-      "referenceLine": 55.55
+      "referenceLine": 51.18
     },
     {
       "id": "googl",
@@ -127,6 +128,30 @@
       "title": "Russell 2000",
       "tooltip": "Russell 2000 Index (small-cap)",
       "color": "#eab308"
+    },
+    {
+      "id": "vix",
+      "type": "line",
+      "x": 16,
+      "y": 15,
+      "w": 16,
+      "h": 5,
+      "series": "stock:VIX",
+      "title": "VIX",
+      "tooltip": "CBOE Volatility Index (market fear gauge)",
+      "color": "#f97316"
+    },
+    {
+      "id": "fil",
+      "type": "line",
+      "x": 32,
+      "y": 15,
+      "w": 16,
+      "h": 5,
+      "series": "crypto:FIL-USD",
+      "title": "Filecoin",
+      "tooltip": "Filecoin (FIL) price in USD",
+      "color": "#8b5cf6"
     }
   ]
 }

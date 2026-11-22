@@ -40,24 +40,28 @@ shows" below is each ticker's underlying company/fund.
 ### Microsoft
 - **Series:** `stock:MSFT` — Microsoft
 
-### SMH Semi ETF
-- **Series:** `stock:SMH` — VanEck Semiconductor ETF, a basket of
-  semiconductor-industry stocks.
+### Apple
+- **Series:** `stock:AAPL` — Apple Inc., consumer hardware/services
+  bellwether and one of the largest holders of cash/capital for AI capex
+  among the "Magnificent Seven."
 
 ### VGT Tech ETF
 - **Series:** `stock:VGT` — Vanguard Information Technology ETF, a broad
   basket across the technology sector (not semiconductor-specific).
 
-### GOOGL
-- **Series:** `stock:GOOGL` — Alphabet (Google) Class A
+### Vertiv
+- **Series:** `stock:VRT` — Vertiv Holdings Co, data-center power and
+  cooling infrastructure provider that benefits from AI-driven data-center
+  buildout independent of which chipmaker/hyperscaler wins.
 
 ### Oracle
 - **Series:** `stock:ORCL` — Oracle Corporation
 
 ## Notes
-- Some panels carry a `referenceLine` (e.g. GOOGL at 329.91) — a fixed
-  horizontal marker on the chart, typically a price level of personal
-  interest (e.g. a cost basis or target), not a data-derived value.
+- Panels can carry a `referenceLine` - a fixed horizontal marker on the
+  chart, typically a price level of personal interest (e.g. a cost basis or
+  target), not a data-derived value. None of this dashboard's panels
+  currently use one (see the Rates/Jobs dashboards for live examples).
 - Yahoo Finance sometimes leaves today's Close/Open/High/Low null for a few
   hours after market close even though Volume is already posted; if
   `FINNHUB_API_KEY` is configured, that bar is patched with a live quote

@@ -51,7 +51,7 @@ function buildReferenceLine(referenceLine) {
         yref: "y",
         y: referenceLine,
         yanchor: "bottom",
-        text: String(referenceLine),
+        text: String(Math.round(referenceLine * 100) / 100),
         showarrow: false,
         font: { size: 7.65, color: "#8b96a5" },
       },
@@ -106,8 +106,24 @@ function render(el, data, options = {}) {
       paper_bgcolor: "transparent",
       plot_bgcolor: "transparent",
       font: { color: "#cfd3da", size: 9.35 },
-      xaxis: { gridcolor: "#2a2f37", tickfont: { size: 7.956 } },
-      yaxis: { gridcolor: "#2a2f37", type: options.logScale ? "log" : "linear" },
+      xaxis: {
+        gridcolor: "#2a2f37",
+        // Flags that the archive doesn't go back far enough to cover the
+        // requested range (e.g. a recently-added source), by coloring the
+        // date labels instead of silently showing a shorter history.
+        tickfont: {
+          size: 7.956,
+          color: options.incompleteHistory ? "#facc15" : "#cfd3da",
+        },
+      },
+      yaxis: {
+        gridcolor: "#2a2f37",
+        type: options.logScale ? "log" : "linear",
+        // Without this, Plotly's default hover format uses SI-prefix
+        // abbreviations with up to 5 significant digits for large values
+        // (e.g. "11.68438k"), rather than a plain 2-decimal number.
+        hoverformat: ".2f",
+      },
     },
     { responsive: true, displayModeBar: false },
   );

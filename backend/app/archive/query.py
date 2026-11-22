@@ -21,6 +21,8 @@ RELATIVE_RANGE_DAYS: dict[str, float | None] = {
     "1D": 1,
     "1W": 7,
     "1M": 30,
+    "3M": 91,
+    "6M": 182,
     "1Y": 365,
     "5Y": 365 * 5,
     "MAX": None,
@@ -40,7 +42,7 @@ class QueryError(ValueError):
 
 
 def resolve_time_range(time_range: str, now: datetime | None = None) -> tuple[datetime, datetime]:
-    """Resolve a keyword (1D/1W/1M/YTD/1Y/5Y/Max) or explicit "start:end" ISO range to UTC datetimes."""
+    """Resolve a keyword (1D/1W/1M/3M/6M/YTD/1Y/5Y/Max) or explicit "start:end" ISO range to UTC datetimes."""
     now = now or datetime.now(timezone.utc)
     key = time_range.strip().upper()
 
@@ -142,6 +144,35 @@ class ArchiveQuery:
         result = result[result["timestamp"] >= start]
         result = _resample(result, start, end)
         return [{"timestamp": ts.isoformat(), "value": float(v)} for ts, v in zip(result["timestamp"], result["value"])]
+
+    def earliest_available(self, series_expr: str) -> datetime | None:
+        """Earliest timestamp for which `series_expr` can actually be evaluated,
+        i.e. the latest of each referenced series' own earliest archived point
+        (an expression combining series can only start once all of them have
+        data). Used to tell whether a requested range is genuinely truncated by
+        how far back the archive goes, as opposed to a sampling-period artifact
+        (e.g. a monthly series' first point naturally landing after the exact
+        requested start date)."""
+        series_ids = _series_ids_in(series_expr)
+        earliest_per_series = []
+        for series_id in series_ids:
+            source, _, series = series_id.partition(":")
+            partition_dir = self.archive_root / source / series
+            if not partition_dir.exists() or not any(partition_dir.glob("*.parquet")):
+                return None
+            glob_pattern = (partition_dir / "*.parquet").as_posix()
+            con = duckdb.connect()
+            try:
+                row = con.execute(f"SELECT MIN(timestamp) FROM read_parquet('{glob_pattern}')").fetchone()
+            finally:
+                con.close()
+            if row is None or row[0] is None:
+                return None
+            ts = pd.Timestamp(row[0])
+            if ts.tzinfo is None:
+                ts = ts.tz_localize(timezone.utc)
+            earliest_per_series.append(ts.to_pydatetime())
+        return max(earliest_per_series) if earliest_per_series else None
 
     def _load_series(self, series_id: str, start: datetime, end: datetime) -> pd.DataFrame:
         source, _, series = series_id.partition(":")

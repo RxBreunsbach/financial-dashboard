@@ -8,7 +8,7 @@
       "type": "line",
       "x": 0,
       "y": 0,
-      "w": 24,
+      "w": 16,
       "h": 8,
       "series": "fred:PAYEMS",
       "title": "Nonfarm Payrolls",
@@ -17,73 +17,125 @@
     {
       "id": "private-manuf",
       "type": "line",
-      "x": 24,
+      "x": 16,
       "y": 0,
-      "w": 24,
+      "w": 16,
       "h": 8,
       "series": [
         "fred:USPRIV",
         "fred:MANEMP"
       ],
       "transform": "yoy",
-      "title": "Private vs Manufacturing Employment YoY %",
+      "title": "Priv vs Mfg Emp YoY %",
       "tooltip": "Total private payrolls and manufacturing employment, year-over-year % change"
     },
     {
       "id": "claims",
       "type": "line",
-      "x": 0,
-      "y": 8,
-      "w": 24,
+      "x": 32,
+      "y": 0,
+      "w": 16,
       "h": 8,
       "series": [
         "fred:ICSA",
         "fred:CCSA"
       ],
       "transform": "rebase100",
-      "title": "Jobless Claims (rebased=100)",
+      "title": "Jobless Claims",
       "tooltip": "Initial and continued unemployment claims, rebased to 100 at start of range for comparability (levels differ ~8x)"
     },
     {
       "id": "jolts-openings-quits",
       "type": "line",
-      "x": 24,
+      "x": 0,
       "y": 8,
-      "w": 24,
+      "w": 16,
       "h": 8,
       "series": [
         "fred:JTSJOL",
         "fred:JTSQUR"
       ],
       "transform": "rebase100",
-      "title": "JOLTS: Job Openings vs Quits Rate",
+      "title": "Job Opens vs Quits Rate",
       "tooltip": "Job openings level and quits rate, rebased to 100 at start of range for comparability"
     },
     {
       "id": "jolts-hires-layoffs",
       "type": "line",
-      "x": 0,
-      "y": 16,
-      "w": 24,
+      "x": 16,
+      "y": 8,
+      "w": 16,
       "h": 8,
       "series": [
         "fred:JTSHIL",
         "fred:JTSLDL"
       ],
       "transform": "rebase100",
-      "title": "JOLTS: Hires vs Layoffs & Discharges",
+      "title": "Hires vs Layoffs",
       "tooltip": "Hires level and layoffs/discharges level, rebased to 100 at start of range for comparability"
     },
     {
       "id": "swdev-postings",
       "type": "line",
-      "x": 24,
-      "y": 16,
-      "w": 24,
+      "x": 32,
+      "y": 8,
+      "w": 16,
       "h": 8,
       "series": "fred:IHLIDXUSTPSOFTDEVE",
-      "title": "Software Dev Job Postings (Indeed)",
+      "title": "Software Dev Postings",
       "tooltip": "Software Development job postings index on Indeed, US (Feb 1 2020 = 100)"
+    },
+    {
+      "id": "avg-hourly-earnings",
+      "type": "line",
+      "x": 0,
+      "y": 16,
+      "w": 16,
+      "h": 8,
+      "series": "fred:CES0500000003",
+      "transform": "yoy",
+      "title": "Avg Hrly Earnings YoY%",
+      "tooltip": "Average Hourly Earnings of All Employees, Total Private, year-over-year % change (wage growth, seasonally adjusted, monthly). Dashed line is the latest CPI (fred:CPIAUCSL) YoY % - wages above the line mean real (inflation-adjusted) wage growth, below means real wages are falling.",
+      "referenceLineSeries": "fred:CPIAUCSL"
+    },
+    {
+      "id": "unemployment-u3-u6",
+      "type": "line",
+      "x": 16,
+      "y": 16,
+      "w": 16,
+      "h": 8,
+      "series": [
+        "fred:UNRATE",
+        "fred:U6RATE"
+      ],
+      "title": "Unemploy: U-3 vs U-6",
+      "tooltip": "U-3 (headline, UNRATE) vs U-6 (broader measure including underemployed/marginally-attached workers, U6RATE), %, seasonally adjusted, monthly"
+    },
+    {
+      "id": "underemployment",
+      "type": "line",
+      "x": 32,
+      "y": 16,
+      "w": 16,
+      "h": 8,
+      "series": "fred:LNS12032194",
+      "title": "Underemployment",
+      "tooltip": "Employment Level - Part-Time for Economic Reasons, All Industries, thousands of persons (seasonally adjusted, monthly) - people working part-time who want full-time work. The component the U-6 rate adds on top of the headline U-3 unemployment rate."
+    },
+    {
+      "id": "manufacturing-pmi",
+      "type": "line",
+      "x": 0,
+      "y": 24,
+      "w": 16,
+      "h": 8,
+      "series": [
+        "fred:GACDFSA066MSFRBPHI",
+        "fred:GACDISA066MSFRBNY"
+      ],
+      "title": "Manufacturing PMI (prox)",
+      "tooltip": "Regional Fed manufacturing surveys (diffusion indexes, monthly; above 0 = expansion): Philadelphia Fed and Empire State (NY Fed) current general activity. Free proxies for the ISM Manufacturing PMI, which is no longer available on FRED."
     }
   ]
 }

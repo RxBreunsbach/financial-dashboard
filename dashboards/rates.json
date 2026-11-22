@@ -4,15 +4,15 @@
   "variables": [],
   "panels": [
     {
-      "id": "spread",
+      "id": "existing-home-sales",
       "type": "line",
-      "x": 16,
-      "y": 13,
+      "x": 0,
+      "y": 12,
       "w": 16,
       "h": 6,
-      "series": "fred:DCOILWTICO",
-      "title": "WTI Crude $/bbl",
-      "tooltip": "WTI Crude Oil, $ per barrel"
+      "series": "fred:EXHOSLUSM495S",
+      "title": "Existing Home Sales",
+      "tooltip": "Existing-home sales (single-family, condos, co-ops), seasonally adjusted annual rate, thousands of units, monthly (National Association of Realtors via FRED)"
     },
     {
       "id": "new-1790395740700-0",
@@ -35,8 +35,8 @@
     {
       "id": "new-1790654849714-0",
       "type": "line",
-      "x": 32,
-      "y": 13,
+      "x": 16,
+      "y": 6,
       "w": 16,
       "h": 6,
       "series": "fred:GASDESW * 42",
@@ -48,7 +48,7 @@
       "id": "new-1790909068132-0",
       "type": "line",
       "x": 32,
-      "y": 0,
+      "y": 6,
       "w": 16,
       "h": 6,
       "series": [
@@ -65,9 +65,9 @@
       "id": "cpi-ppi-yoy",
       "type": "line",
       "x": 16,
-      "y": 6,
+      "y": 12,
       "w": 16,
-      "h": 7,
+      "h": 6,
       "series": [
         "fred:CPIAUCSL",
         "fred:CPILFESL",
@@ -81,7 +81,7 @@
       "id": "mortgage30us",
       "type": "line",
       "x": 32,
-      "y": 6,
+      "y": 18,
       "w": 16,
       "h": 7,
       "series": "fred:MORTGAGE30US",
@@ -92,7 +92,7 @@
       "id": "dexjpus",
       "type": "line",
       "x": 0,
-      "y": 6,
+      "y": 18,
       "w": 16,
       "h": 7,
       "series": "fred:DEXJPUS",
@@ -103,8 +103,8 @@
     {
       "id": "retail-sales",
       "type": "line",
-      "x": 16,
-      "y": 0,
+      "x": 32,
+      "y": 12,
       "w": 16,
       "h": 6,
       "series": "fred:RSAFS",
@@ -115,8 +115,8 @@
     {
       "id": "irx",
       "type": "line",
-      "x": 0,
-      "y": 13,
+      "x": 32,
+      "y": 0,
       "w": 16,
       "h": 6,
       "series": [
@@ -129,8 +129,8 @@
     {
       "id": "breakeven-inflation",
       "type": "line",
-      "x": 16,
-      "y": 19,
+      "x": 0,
+      "y": 6,
       "w": 16,
       "h": 6,
       "series": [
@@ -138,19 +138,54 @@
         "fred:DGS10 - fred:DFII10",
         "fred:DGS30 - fred:DFII30"
       ],
-      "title": "Breakeven Inflation Rate",
+      "title": "Inflation Expectations",
       "tooltip": "Nominal Treasury yield minus TIPS yield at the same maturity (5Y/10Y/30Y), % \u2014 the market's implied average inflation expectation over that horizon"
     },
     {
       "id": "ccc-spread",
       "type": "line",
-      "x": 32,
-      "y": 19,
+      "x": 16,
+      "y": 18,
+      "w": 16,
+      "h": 7,
+      "series": "fred:BAMLH0A3HYC",
+      "title": "CCC Credit Risk",
+      "tooltip": "ICE BofA US High Yield CCC & Below Index Option-Adjusted Spread, % (credit risk premium over Treasuries for the riskiest tier of high-yield corporate bonds)"
+    },
+    {
+      "id": "yield-curve",
+      "type": "yieldcurve",
+      "x": 16,
+      "y": 0,
       "w": 16,
       "h": 6,
-      "series": "fred:BAMLH0A3HYC",
-      "title": "CCC & Below High-Yield OAS",
-      "tooltip": "ICE BofA US High Yield CCC & Below Index Option-Adjusted Spread, % (credit risk premium over Treasuries for the riskiest tier of high-yield corporate bonds)"
+      "timeRange": "1M",
+      "series": [
+        "fred:DGS1MO",
+        "fred:DGS3MO",
+        "fred:DGS6MO",
+        "fred:DGS1",
+        "fred:DGS2",
+        "fred:DGS5",
+        "fred:DGS7",
+        "fred:DGS10",
+        "fred:DGS20",
+        "fred:DGS30"
+      ],
+      "maturityLabels": [
+        "1M",
+        "3M",
+        "6M",
+        "1Y",
+        "2Y",
+        "5Y",
+        "7Y",
+        "10Y",
+        "20Y",
+        "30Y"
+      ],
+      "title": "Yield Curve",
+      "tooltip": "US Treasury par yield curve: latest yield by maturity (FRED daily constant-maturity series)"
     }
   ]
 }

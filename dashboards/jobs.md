@@ -16,7 +16,7 @@ daily per [config/sources.yaml](../config/sources.yaml).
   here than any single month's value — a flattening or declining line
   signals a cooling labor market.
 
-### Private vs Manufacturing Employment YoY %
+### Priv vs Mfg Employment YoY %
 - **Series:** `fred:USPRIV` (Total Private Employment), `fred:MANEMP`
   (Manufacturing Employment)
 - **Transform:** `yoy` (year-over-year % change)
@@ -53,7 +53,7 @@ daily per [config/sources.yaml](../config/sources.yaml).
   quits/retirements). Layoffs rising while hires fall is a classic
   early-recession pattern even before the unemployment rate moves.
 
-### Software Dev Job Postings (Indeed)
+### Software Dev Postings
 - **Series:** `fred:IHLIDXUSTPSOFTDEVE` — Software Development Job Postings
   on Indeed in the United States (daily index, Feb 1 2020 = 100)
 - **Transform:** none (raw index)
@@ -61,6 +61,41 @@ daily per [config/sources.yaml](../config/sources.yaml).
   independent of economy-wide hiring trends. Useful as a tech-sector-specific
   leading indicator, since software postings cooled much earlier and more
   sharply than overall nonfarm payrolls starting in 2022.
+
+### Avg Hourly Earnings YoY%
+- **Series:** `fred:CES0500000003` — Average Hourly Earnings of All
+  Employees, Total Private ($/hour, monthly)
+- **Transform:** `yoy` (year-over-year % change)
+- **Reference line:** `referenceLineSeries: "fred:CPIAUCSL"` - a dashed line
+  at the latest CPI YoY % (using the same `yoy` transform as the main
+  series), rather than a fixed number. Wage growth above the line means real
+  (inflation-adjusted) wages are rising; below means they're falling even
+  though nominal pay is still going up.
+- **What it shows:** Wage growth, a key input to the inflation outlook (the
+  Rates dashboard's CPI/PPI panel shows the other side of that relationship).
+  Persistently high wage growth can keep inflation elevated even as price
+  growth itself cools, since labor costs feed back into prices.
+
+### Unemployment: U-3 vs U-6
+- **Series:** `fred:UNRATE` (U-3, the headline unemployment rate),
+  `fred:U6RATE` (U-6, a broader measure)
+- **Transform:** none (both already in %, directly comparable)
+- **What it shows:** U-3 only counts people actively looking for work; U-6
+  adds in involuntary part-time workers and those marginally attached to the
+  labor force (want a job but haven't searched recently). U-6 is normally
+  roughly double U-3; a widening gap between them signals rising
+  underemployment that the headline rate alone wouldn't capture.
+
+### Underemployment
+- **Series:** `fred:LNS12032194` — Employment Level, Part-Time for Economic
+  Reasons, All Industries (thousands of persons, seasonally adjusted,
+  monthly)
+- **Transform:** none (raw level)
+- **What it shows:** The raw count behind the "underemployed" piece of U-6 -
+  people working part-time specifically because they can't find full-time
+  work (not by choice). Unlike the U-3/U-6 panel above (both percentages of
+  the labor force), this is an absolute headcount, so it's more directly
+  comparable to Nonfarm Payrolls' scale/trend than a rate would be.
 
 ## Notes
 - All FRED series require `FRED_API_KEY` in `.env` to backfill/refresh (see

@@ -33,7 +33,7 @@ class _FailingSource:
 
 FAKE_ENTRIES = [
     {"series_id": "fred:DGS10", "plugin": "fake", "schedule": "0 6 * * *"},
-    {"series_id": "stock:URA", "plugin": "fake", "schedule": "0 21 * * 1-5"},
+    {"series_id": "stock:URA", "plugin": "fake", "schedule": "0 21 * * mon-fri"},
     {"series_id": "no:schedule", "plugin": "fake"},  # no "schedule" key -> should not get a job
 ]
 

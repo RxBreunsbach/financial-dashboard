@@ -104,9 +104,9 @@ sources:
     fred_series_id: BAMLH0A0HYM2
     schedule: "0 6 * * *"
 
-  - series_id: fred:DCOILWTICO
+  - series_id: fred:EXHOSLUSM495S
     plugin: fred
-    fred_series_id: DCOILWTICO
+    fred_series_id: EXHOSLUSM495S
     schedule: "0 6 * * *"
 
   - series_id: fred:GASDESW
@@ -182,116 +182,191 @@ sources:
   - series_id: stock:NVDA
     plugin: stock
     ticker: NVDA
-    schedule: "*/15 * * * 1-5"
+    schedule: "*/15 * * * mon-fri"
 
   - series_id: stock:URA
     plugin: stock
     ticker: URA
-    schedule: "*/15 * * * 1-5"
+    schedule: "*/15 * * * mon-fri"
 
   - series_id: stock:GOOGL
     plugin: stock
     ticker: GOOGL
-    schedule: "*/15 * * * 1-5"
+    schedule: "*/15 * * * mon-fri"
 
   - series_id: stock:VDC
     plugin: stock
     ticker: VDC
-    schedule: "*/15 * * * 1-5"
+    schedule: "*/15 * * * mon-fri"
 
   - series_id: stock:TAN
     plugin: stock
     ticker: TAN
-    schedule: "*/15 * * * 1-5"
+    schedule: "*/15 * * * mon-fri"
 
   - series_id: stock:UPS
     plugin: stock
     ticker: UPS
-    schedule: "*/15 * * * 1-5"
+    schedule: "*/15 * * * mon-fri"
 
   - series_id: stock:SMR
     plugin: stock
     ticker: SMR
-    schedule: "*/15 * * * 1-5"
+    schedule: "*/15 * * * mon-fri"
 
   - series_id: stock:DJI
     plugin: stock
     ticker: "^DJI"
-    schedule: "*/15 * * * 1-5"
+    schedule: "*/15 * * * mon-fri"
 
   - series_id: stock:IXIC
     plugin: stock
     ticker: "^IXIC"
-    schedule: "*/15 * * * 1-5"
+    schedule: "*/15 * * * mon-fri"
 
   - series_id: stock:GSPC
     plugin: stock
     ticker: "^GSPC"
-    schedule: "*/15 * * * 1-5"
+    schedule: "*/15 * * * mon-fri"
 
   - series_id: stock:SPCX
     plugin: stock
     ticker: SPCX
-    schedule: "*/15 * * * 1-5"
+    schedule: "*/15 * * * mon-fri"
 
   - series_id: stock:INTC
     plugin: stock
     ticker: INTC
-    schedule: "*/15 * * * 1-5"
+    schedule: "*/15 * * * mon-fri"
 
   - series_id: stock:SOX
     plugin: stock
     ticker: "^SOX"
-    schedule: "*/15 * * * 1-5"
+    schedule: "*/15 * * * mon-fri"
 
   - series_id: stock:AMD
     plugin: stock
     ticker: AMD
-    schedule: "*/15 * * * 1-5"
+    schedule: "*/15 * * * mon-fri"
 
   - series_id: stock:TSM
     plugin: stock
     ticker: TSM
-    schedule: "*/15 * * * 1-5"
+    schedule: "*/15 * * * mon-fri"
 
   - series_id: stock:AVGO
     plugin: stock
     ticker: AVGO
-    schedule: "*/15 * * * 1-5"
+    schedule: "*/15 * * * mon-fri"
 
   - series_id: stock:MSFT
     plugin: stock
     ticker: MSFT
-    schedule: "*/15 * * * 1-5"
+    schedule: "*/15 * * * mon-fri"
 
   - series_id: stock:SMH
     plugin: stock
     ticker: SMH
-    schedule: "*/15 * * * 1-5"
+    schedule: "*/15 * * * mon-fri"
+
+  - series_id: stock:AAPL
+    plugin: stock
+    ticker: AAPL
+    schedule: "*/15 * * * mon-fri"
+
+  - series_id: stock:VRT
+    plugin: stock
+    ticker: VRT
+    schedule: "*/15 * * * mon-fri"
 
   - series_id: stock:VGT
     plugin: stock
     ticker: VGT
-    schedule: "*/15 * * * 1-5"
+    schedule: "*/15 * * * mon-fri"
 
   - series_id: stock:ORCL
     plugin: stock
     ticker: ORCL
-    schedule: "*/15 * * * 1-5"
+    schedule: "*/15 * * * mon-fri"
 
   - series_id: stock:CRWV
     plugin: stock
     ticker: CRWV
-    schedule: "*/15 * * * 1-5"
+    schedule: "*/15 * * * mon-fri"
+
+  - series_id: stock:NXT
+    plugin: stock
+    ticker: NXT
+    schedule: "*/15 * * * mon-fri"
+
+  - series_id: stock:FSLR
+    plugin: stock
+    ticker: FSLR
+    schedule: "*/15 * * * mon-fri"
+
+  - series_id: stock:ENLT
+    plugin: stock
+    ticker: ENLT
+    schedule: "*/15 * * * mon-fri"
+
+  - series_id: stock:ENPH
+    plugin: stock
+    ticker: ENPH
+    schedule: "*/15 * * * mon-fri"
+
+  - series_id: stock:HASI
+    plugin: stock
+    ticker: HASI
+    schedule: "*/15 * * * mon-fri"
+
+  - series_id: stock:DORL
+    plugin: stock
+    ticker: DORL.TA
+    schedule: "*/15 * * * mon-fri"
+
+  - series_id: stock:RUN
+    plugin: stock
+    ticker: RUN
+    schedule: "*/15 * * * mon-fri"
+
+  - series_id: stock:CWEN
+    plugin: stock
+    ticker: CWEN
+    schedule: "*/15 * * * mon-fri"
 
   - series_id: crypto:BTC-USD
     plugin: coinbase
     product_id: BTC-USD
     schedule: "*/15 * * * *"
 
+  - series_id: crypto:FIL-USD
+    plugin: coinbase
+    product_id: FIL-USD
+    schedule: "*/15 * * * *"
+
   - series_id: fred:PAYEMS
     plugin: fred
     fred_series_id: PAYEMS
+    schedule: "0 6 * * *"
+
+  - series_id: fred:CES0500000003
+    plugin: fred
+    fred_series_id: CES0500000003
+    schedule: "0 6 * * *"
+
+  - series_id: fred:UNRATE
+    plugin: fred
+    fred_series_id: UNRATE
+    schedule: "0 6 * * *"
+
+  - series_id: fred:U6RATE
+    plugin: fred
+    fred_series_id: U6RATE
+    schedule: "0 6 * * *"
+
+  - series_id: fred:LNS12032194
+    plugin: fred
+    fred_series_id: LNS12032194
     schedule: "0 6 * * *"
 
   - series_id: fred:USPRIV
@@ -339,6 +414,16 @@ sources:
     fred_series_id: IHLIDXUSTPSOFTDEVE
     schedule: "0 6 * * *"
 
+  - series_id: fred:GACDFSA066MSFRBPHI
+    plugin: fred
+    fred_series_id: GACDFSA066MSFRBPHI
+    schedule: "0 6 * * *"
+
+  - series_id: fred:GACDISA066MSFRBNY
+    plugin: fred
+    fred_series_id: GACDISA066MSFRBNY
+    schedule: "0 6 * * *"
+
   - series_id: fred:RSAFS
     plugin: fred
     fred_series_id: RSAFS
@@ -347,22 +432,27 @@ sources:
   - series_id: stock:TNX
     plugin: stock
     ticker: "^TNX"
-    schedule: "*/15 * * * 1-5"
+    schedule: "*/15 * * * mon-fri"
 
   - series_id: stock:TYX
     plugin: stock
     ticker: "^TYX"
-    schedule: "*/15 * * * 1-5"
+    schedule: "*/15 * * * mon-fri"
 
   - series_id: stock:IRX
     plugin: stock
     ticker: "^IRX"
-    schedule: "*/15 * * * 1-5"
+    schedule: "*/15 * * * mon-fri"
 
   - series_id: stock:RUT
     plugin: stock
     ticker: "^RUT"
-    schedule: "*/15 * * * 1-5"
+    schedule: "*/15 * * * mon-fri"
+
+  - series_id: stock:VIX
+    plugin: stock
+    ticker: "^VIX"
+    schedule: "*/15 * * * mon-fri"
 
   - series_id: fred:DFII5
     plugin: fred

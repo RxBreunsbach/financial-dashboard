@@ -1,11 +1,13 @@
 # Markets Dashboard
 
-A watchlist of individual stocks, sector ETFs, and major indices spanning
-nuclear/uranium, solar, logistics, consumer staples, and broad-market
-benchmarks. Spec: [markets.json](./markets.json). Default time range: `1M`.
-All series are stock/ETF/index tickers sourced from Yahoo Finance (`stock`
-plugin, via `yfinance`) and refreshed every 15 minutes during market hours per
-[config/sources.yaml](../config/sources.yaml).
+A watchlist of individual stocks, sector ETFs, major indices, and crypto
+spanning nuclear/uranium, solar, logistics, consumer staples, and
+broad-market benchmarks. Spec: [markets.json](./markets.json). Default time
+range: `1M`. Most series are stock/ETF/index tickers sourced from Yahoo
+Finance (`stock` plugin, via `yfinance`) and refreshed every 15 minutes
+during market hours; the Filecoin panel is sourced from Coinbase (`coinbase`
+plugin) and refreshed every 15 minutes around the clock. See
+[config/sources.yaml](../config/sources.yaml) for schedules.
 
 ## Panels
 
@@ -52,10 +54,20 @@ transform).
   sentiment since small caps are more sensitive to U.S. credit conditions and
   less globally diversified than large caps.
 
+### VIX
+- **Series:** `stock:VIX` (`^VIX`) — CBOE Volatility Index, derived from
+  S&P 500 option prices; a widely watched gauge of expected near-term market
+  volatility ("fear gauge").
+
+### Filecoin
+- **Series:** `crypto:FIL-USD` — Filecoin (FIL) price in USD, sourced from
+  Coinbase (`coinbase` plugin) and refreshed every 15 minutes around the
+  clock (crypto markets never close).
+
 ## Notes
 - Several panels carry a `referenceLine` (e.g. SMR at 16.2, URA at 60, GOOGL
   at 329.91) — a fixed horizontal marker, typically a cost basis or price
   target, not a data-derived value.
-- Index tickers use Yahoo's `^` prefix (`^DJI`, `^GSPC`, `^IXIC`, `^RUT`); see
-  [config/sources.yaml](../config/sources.yaml) for the exact ticker mapping
-  behind each `stock:` series id.
+- Index tickers use Yahoo's `^` prefix (`^DJI`, `^GSPC`, `^IXIC`, `^RUT`,
+  `^VIX`); see [config/sources.yaml](../config/sources.yaml) for the exact
+  ticker mapping behind each `stock:` series id.

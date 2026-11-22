@@ -115,6 +115,36 @@ header {
   line-height: 0.75rem;
 }
 
+.panel-change-daily {
+  color: #ffffff;
+  opacity: 0.85;
+  font-size: 0.4225rem;
+  line-height: 0.6rem;
+  margin-top: -2px;
+}
+
+.panel-change-daily.daily-gain {
+  color: #22c55e;
+  opacity: 1;
+  font-weight: 600;
+}
+
+.panel-change-daily.daily-loss {
+  color: #ef4444;
+  opacity: 1;
+  font-weight: 600;
+}
+
+.panel-change .period-gain {
+  color: #22c55e;
+  font-weight: 600;
+}
+
+.panel-change .period-loss {
+  color: #ef4444;
+  font-weight: 600;
+}
+
 .panel-latest-date {
   position: absolute;
   top: 4px;

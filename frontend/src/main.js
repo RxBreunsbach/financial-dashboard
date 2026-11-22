@@ -16,6 +16,7 @@ import { COLOR_PALETTE } from "./engine/colorPalette.js";
 import { createTimeRangeSelector } from "./engine/timeRangeControls.js";
 import { getPanel } from "./panels/registry.js";
 import "./panels/line.js";
+import "./panels/yieldcurve.js";
 
 const REFRESH_INTERVAL_MS = 60_000; // periodically re-fetch every panel so all data stays current
 
@@ -71,8 +72,28 @@ function isPeriodAnchored(points) {
   return timeOfDay(points.at(-1)) === timeOfDay(points.at(-2));
 }
 
-/** Shows each series' % change from its first to last visible point; multi-series lines use the trace colors. */
-function updateChange(panelId, traces) {
+/** True if any trace's archive data starts later than the requested range's start,
+ * meaning the archive doesn't go back far enough to cover the full requested history
+ * for this panel (e.g. a recently-added source) - as opposed to a trace's first
+ * *returned* point merely landing after the exact start due to its sampling period
+ * (e.g. a monthly series' point-on-the-1st vs. a mid-month requested start).
+ * "Max" is excluded since its requested start is an arbitrary sentinel, not a real
+ * expectation of how far back data should go. */
+function hasIncompleteHistory(results, range) {
+  if (range.trim().toUpperCase() === "MAX") return false;
+  const requestedStart = results[0]?.requested_start;
+  if (!requestedStart) return false;
+  return results.some(
+    (result) =>
+      result.earliest_available &&
+      new Date(result.earliest_available) > new Date(requestedStart),
+  );
+}
+
+/** Shows each series' % change from its first to last visible point (and,
+ * when `showDailyChange` is set on the dashboard spec, a secondary 1-day
+ * change line below each) - multi-series lines use the trace colors. */
+function updateChange(panelId, traces, showDailyChange) {
   const el = document.getElementById(`panel-change-${panelId}`);
   el.replaceChildren();
   const multi = traces.length > 1;
@@ -82,11 +103,53 @@ function updateChange(panelId, traces) {
     const last = trace.points.at(-1)?.value;
     if (trace.points.length < 2 || !first || last == null) return;
     const pct = ((last - first) / Math.abs(first)) * 100;
+    const color = multi ? COLOR_PALETTE[i % COLOR_PALETTE.length].value : null;
+
     const line = document.createElement("div");
     line.textContent = `${pct >= 0 ? "+" : ""}${pct.toFixed(2)}%`;
-    if (multi) line.style.color = COLOR_PALETTE[i % COLOR_PALETTE.length].value;
+    if (color) line.style.color = color;
     el.appendChild(line);
+    if (!multi) periodChanges.set(panelId, { pct, el: line });
+
+    // 1-day change: the last two points of whatever's already fetched, so
+    // this reflects the latest daily close-to-close move for any range with
+    // daily+ granularity. (On the "1D" range specifically, points are
+    // intraday, so this instead reflects the latest intraday tick-to-tick
+    // move rather than a full trading day - a reasonable approximation.)
+    if (showDailyChange) {
+      const prev = trace.points.at(-2)?.value;
+      if (prev != null) {
+        const dailyPct = ((last - prev) / Math.abs(prev)) * 100;
+        const dailyLine = document.createElement("div");
+        dailyLine.className = "panel-change-daily";
+        dailyLine.textContent = `${dailyPct >= 0 ? "+" : ""}${dailyPct.toFixed(2)}%`;
+        el.appendChild(dailyLine);
+        if (!multi) dailyChanges.set(panelId, { pct: dailyPct, el: dailyLine });
+      }
+    }
   });
+}
+
+/** Latest daily % change per single-series panel, for extreme highlighting. */
+const dailyChanges = new Map();
+
+/** Latest period (first-to-last visible point) % change per single-series panel. */
+const periodChanges = new Map();
+
+/** Colors the largest gainer green and the largest loser red across panels. */
+function highlightExtremes(changes, gainClass, lossClass) {
+  const live = [...changes.values()].filter((d) => d.el.isConnected);
+  live.forEach((d) => d.el.classList.remove(gainClass, lossClass));
+  if (live.length < 2) return;
+  const best = live.reduce((a, b) => (b.pct > a.pct ? b : a));
+  const worst = live.reduce((a, b) => (b.pct < a.pct ? b : a));
+  if (best.pct > 0) best.el.classList.add(gainClass);
+  if (worst.pct < 0) worst.el.classList.add(lossClass);
+}
+
+function highlightDailyExtremes() {
+  highlightExtremes(dailyChanges, "daily-gain", "daily-loss");
+  highlightExtremes(periodChanges, "period-gain", "period-loss");
 }
 
 const KNOWN_SERIES_LABELS = new Map(KNOWN_SERIES.map((s) => [s.id, s.label]));
@@ -135,8 +198,25 @@ function fitCellHeightToScreen(grid, gridEl, totalGridUnits) {
   grid.cellHeight(finalCellHeight);
 }
 
+/** Retries the initial dashboard-spec fetch with backoff instead of giving up forever:
+ * without this, a single transient failure here (e.g. the backend/network not yet back
+ * up right after the machine wakes from sleep) would leave the dashboard permanently
+ * stuck on an error screen, since the periodic refresh loop below isn't set up until
+ * after this first load succeeds. */
+async function loadDashboardWithRetry() {
+  for (;;) {
+    try {
+      return await loadDashboard(dashboardName);
+    } catch (err) {
+      console.error("Failed to load dashboard, retrying...", err);
+      titleEl.textContent = `Error: ${err.message} (retrying\u2026)`;
+      await new Promise((resolve) => setTimeout(resolve, REFRESH_INTERVAL_MS));
+    }
+  }
+}
+
 async function main() {
-  const { spec, variables } = await loadDashboard(dashboardName);
+  const { spec, variables } = await loadDashboardWithRetry();
   titleEl.textContent = spec.title;
   setDashboardIdentity(spec.title);
 
@@ -198,18 +278,33 @@ async function main() {
     const resolvedExprs = seriesList.map((s) =>
       substituteVariables(s, variables),
     );
+    // Optional: a dynamic reference line at another series' latest value (e.g.
+    // plotting wage growth against the latest CPI YoY print), instead of a
+    // fixed number baked into the dashboard JSON (panelSpec.referenceLine).
+    const referenceLineExpr = panelSpec.referenceLineSeries
+      ? substituteVariables(panelSpec.referenceLineSeries, variables)
+      : null;
 
-    const results = await Promise.all(
-      resolvedExprs.map((expr) =>
-        fetchSeries(expr, range, panelSpec.transform || "none"),
+    const [results, referenceLineResult] = await Promise.all([
+      Promise.all(
+        resolvedExprs.map((expr) =>
+          fetchSeries(expr, range, panelSpec.transform || "none"),
+        ),
       ),
-    );
+      referenceLineExpr
+        ? fetchSeries(referenceLineExpr, range, panelSpec.transform || "none")
+        : Promise.resolve(null),
+    ]);
     if (renderTokens.get(panelSpec.id) !== token) return;
 
     const traces = results.map((result, i) => ({
       label: traceLabel(resolvedExprs[i]),
       points: result.points,
     }));
+    const incompleteHistory = hasIncompleteHistory(results, range);
+    const referenceLine = referenceLineResult
+      ? (referenceLineResult.points.at(-1)?.value ?? panelSpec.referenceLine)
+      : panelSpec.referenceLine;
 
     const latestByTrace = traces
       .map((t) => {
@@ -236,10 +331,15 @@ async function main() {
     }
     updateLastUpdatedDisplay();
 
-    updateChange(panelSpec.id, traces);(panelSpec.id);
-
     const el = document.getElementById(`panel-chart-${panelSpec.id}`);
     const panelModule = getPanel(panelSpec.type);
+    if (panelModule.showChangeOverlay !== false) {
+      dailyChanges.delete(panelSpec.id);
+      periodChanges.delete(panelSpec.id);
+      updateChange(panelSpec.id, traces, spec.showDailyChange);
+      highlightDailyExtremes();
+    }
+
     const instance = panelModule.render(
       el,
       { traces },
@@ -247,8 +347,10 @@ async function main() {
         title: panelSpec.title,
         tooltip: panelSpec.tooltip,
         color: panelSpec.color,
-        referenceLine: panelSpec.referenceLine,
+        referenceLine: referenceLine,
         logScale: panelSpec.logScale,
+        maturityLabels: panelSpec.maturityLabels,
+        incompleteHistory,
       },
     );
     instances.set(panelSpec.id, instance);

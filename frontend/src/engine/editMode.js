@@ -1,4 +1,4 @@
-import { saveDashboard } from "./apiClient.js";
+import { fetchDashboard, saveDashboard } from "./apiClient.js";
 import { COLOR_PALETTE } from "./colorPalette.js";
 import { addPanelWidget, GRID_SCALE } from "./gridWidgets.js";
 import { KNOWN_SERIES } from "./knownSeries.js";
@@ -42,6 +42,14 @@ export function createEditMode({
 }) {
   let editing = false;
   let selectedId = null;
+  // Snapshot of the spec as last known to exist on the server (initially what
+  // this page loaded at page-load time). Save() compares against this to
+  // detect if the dashboard changed on the server in the meantime (e.g.
+  // edited directly on disk, or saved from another window) since this
+  // module-level `spec` is only loaded once and never refreshed - without
+  // this check, Save would silently overwrite those external changes with
+  // this window's possibly-stale in-memory copy.
+  let lastKnownServerSpec = JSON.stringify(spec);
 
   const toggleButton = document.createElement("button");
   toggleButton.type = "button";
@@ -85,6 +93,7 @@ export function createEditMode({
     <label>Transform <input name="transform" placeholder="none" /></label>
     <label>Time range <input name="timeRange" placeholder="(uses global range)" /></label>
     <label>Reference line <input name="referenceLine" type="number" step="any" placeholder="e.g. purchase price" /></label>
+    <label>Reference line series <input name="referenceLineSeries" placeholder="e.g. fred:CPIAUCSL" /></label>
     <label class="checkbox"><input name="logScale" type="checkbox" /> Log scale</label>
     <div class="color-swatches" role="group" aria-label="Line color">
       ${COLOR_PALETTE.map(
@@ -124,6 +133,8 @@ export function createEditMode({
       editorForm.elements.transform.value = panelSpec.transform ?? "";
       editorForm.elements.timeRange.value = panelSpec.timeRange ?? "";
       editorForm.elements.referenceLine.value = panelSpec.referenceLine ?? "";
+      editorForm.elements.referenceLineSeries.value =
+        panelSpec.referenceLineSeries ?? "";
       editorForm.elements.logScale.checked = Boolean(panelSpec.logScale);
       const activeColor = panelSpec.color || COLOR_PALETTE[0].value;
       for (const swatch of colorSwatches) {
@@ -195,6 +206,8 @@ export function createEditMode({
     panelSpec.referenceLine = editorForm.elements.referenceLine.value
       ? Number(editorForm.elements.referenceLine.value)
       : undefined;
+    panelSpec.referenceLineSeries =
+      editorForm.elements.referenceLineSeries.value || undefined;
     panelSpec.logScale = editorForm.elements.logScale.checked || undefined;
 
     if (hasValidSeries(panelSpec.series)) {
@@ -263,7 +276,20 @@ export function createEditMode({
     applyLayoutFromGrid();
     statusEl.textContent = "Saving\u2026";
     try {
+      const serverSpec = await fetchDashboard(dashboardName);
+      if (JSON.stringify(serverSpec) !== lastKnownServerSpec) {
+        const proceed = window.confirm(
+          "This dashboard changed on the server since this window was opened " +
+            "(e.g. edited directly, or saved from another window). Saving now " +
+            "will overwrite those changes with what's shown here. Continue?",
+        );
+        if (!proceed) {
+          statusEl.textContent = "Save cancelled";
+          return;
+        }
+      }
       await saveDashboard(dashboardName, spec);
+      lastKnownServerSpec = JSON.stringify(spec);
       statusEl.textContent = "Saved";
     } catch (err) {
       statusEl.textContent = `Error: ${err.message}`;

@@ -1,0 +1,107 @@
+{
+  "title": "Invesco Solar",
+  "timeRange": "1M",
+  "showDailyChange": true,
+  "variables": [],
+  "panels": [
+    {
+      "id": "tan",
+      "type": "line",
+      "x": 0,
+      "y": 0,
+      "w": 16,
+      "h": 5,
+      "series": "stock:TAN",
+      "title": "TAN (Invesco Solar ETF)",
+      "tooltip": "Invesco Solar ETF (TAN)"
+    },
+    {
+      "id": "nxt",
+      "type": "line",
+      "x": 16,
+      "y": 0,
+      "w": 16,
+      "h": 5,
+      "series": "stock:NXT",
+      "title": "Nextpower (13.12%)",
+      "tooltip": "Nextpower (NXT) - solar trackers, plus storage, power conversion and electrical equipment. Weight 13.12% (8.78% at Aug 31 filing)"
+    },
+    {
+      "id": "fslr",
+      "type": "line",
+      "x": 32,
+      "y": 0,
+      "w": 16,
+      "h": 5,
+      "series": "stock:FSLR",
+      "title": "First Solar (9.50%)",
+      "tooltip": "First Solar (FSLR) - U.S.-made thin-film panels for utility-scale projects. Weight 9.50% (9.85% at Aug 31 filing)"
+    },
+    {
+      "id": "enlt",
+      "type": "line",
+      "x": 0,
+      "y": 5,
+      "w": 16,
+      "h": 5,
+      "series": "stock:ENLT",
+      "title": "Enlight (7.83%)",
+      "tooltip": "Enlight Renewable Energy (ENLT) - owns solar, wind and storage projects in Israel, Europe and the U.S. Weight 7.83% (7.19% at Aug 31 filing)"
+    },
+    {
+      "id": "enph",
+      "type": "line",
+      "x": 16,
+      "y": 5,
+      "w": 16,
+      "h": 5,
+      "series": "stock:ENPH",
+      "title": "Enphase (6.10%)",
+      "tooltip": "Enphase Energy (ENPH) - residential microinverters, home batteries and software. Weight 6.10% (6.53% at Aug 31 filing)"
+    },
+    {
+      "id": "hasi",
+      "type": "line",
+      "x": 32,
+      "y": 5,
+      "w": 16,
+      "h": 5,
+      "series": "stock:HASI",
+      "title": "HASI (5.06%)",
+      "tooltip": "HA Sustainable Infrastructure (HASI) - debt and equity financing for clean-energy projects. Weight 5.06% (4.61% at Aug 31 filing)"
+    },
+    {
+      "id": "dorl",
+      "type": "line",
+      "x": 0,
+      "y": 10,
+      "w": 16,
+      "h": 5,
+      "series": "stock:DORL",
+      "title": "Doral (5.05%)",
+      "tooltip": "Doral Group Renewable Energy (DORL, Tel Aviv) - Israeli developer and owner of solar and storage projects. Weight 5.05% (4.66% at Aug 31 filing)"
+    },
+    {
+      "id": "run",
+      "type": "line",
+      "x": 16,
+      "y": 10,
+      "w": 16,
+      "h": 5,
+      "series": "stock:RUN",
+      "title": "Sunrun (4.57%)",
+      "tooltip": "Sunrun (RUN) - residential solar-plus-battery installation and leases. Weight 4.57% (3.78% at Aug 31 filing)"
+    },
+    {
+      "id": "cwen",
+      "type": "line",
+      "x": 32,
+      "y": 10,
+      "w": 16,
+      "h": 5,
+      "series": "stock:CWEN",
+      "title": "Clearway (4.32%)",
+      "tooltip": "Clearway Energy (CWEN) - owns contracted wind, solar, storage and gas plants and pays dividends from them. Weight 4.32% (3.65% at Aug 31 filing)"
+    }
+  ]
+}

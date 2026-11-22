@@ -3,7 +3,8 @@
 from __future__ import annotations
 
 import logging
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, time, timedelta, timezone
+from zoneinfo import ZoneInfo
 
 import pandas as pd
 from apscheduler.schedulers.background import BackgroundScheduler
@@ -18,12 +19,26 @@ logger = logging.getLogger(__name__)
 
 IGNORED_CONFIG_KEYS = {"plugin", "series_id", "schedule"}
 
+# US markets close at 4:00pm ET; wait a bit past that before treating a non-null
+# close as "finalized" rather than still-live, since Yahoo's intraday "Close" is
+# really just the latest trade price and stays non-null throughout the trading day.
+MARKET_CLOSE_BUFFER_ET = time(16, 30)
+
+
+def _past_market_close_buffer(now: datetime) -> bool:
+    return now.astimezone(ZoneInfo("America/New_York")).time() >= MARKET_CLOSE_BUFFER_ET
+
 
 def _todays_bar_is_complete(entry: dict) -> bool:
-    """For stock series re-fetched every 15 minutes after market close: once today's
-    bar already has a non-null close in the archive (Yahoo finalized it, or Finnhub's
-    patch filled it), further retries this evening are pointless - skip them."""
+    """For stock series re-fetched every 15 minutes: once the market has closed for
+    the day (plus a buffer) and today's bar already has a non-null close in the
+    archive (Yahoo finalized it, or Finnhub's patch filled it), further retries
+    this evening are pointless - skip them. Before that buffer, Yahoo's "Close"
+    is really just the latest live trade price (never null during market hours),
+    so refreshes must keep happening all day to track the live price."""
     if entry.get("plugin") != "stock":
+        return False
+    if not _past_market_close_buffer(datetime.now(timezone.utc)):
         return False
     source, _, series = entry["series_id"].partition(":")
     today = datetime.now().date()  # local date, matching the cron schedule's local tz
