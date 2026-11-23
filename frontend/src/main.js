@@ -18,6 +18,7 @@ import { getPanel } from "./panels/registry.js";
 import "./panels/line.js";
 import "./panels/yieldcurve.js";
 
+const LOAD_RETRY_MS = 5_000;
 const REFRESH_INTERVAL_MS = 60_000; // periodically re-fetch every panel so all data stays current
 
 const params = new URLSearchParams(window.location.search);
@@ -210,7 +211,7 @@ async function loadDashboardWithRetry() {
     } catch (err) {
       console.error("Failed to load dashboard, retrying...", err);
       titleEl.textContent = `Error: ${err.message} (retrying\u2026)`;
-      await new Promise((resolve) => setTimeout(resolve, REFRESH_INTERVAL_MS));
+      await new Promise((resolve) => setTimeout(resolve, LOAD_RETRY_MS));
     }
   }
 }
@@ -396,10 +397,14 @@ async function main() {
     destroyPanel,
   });
 
+  const refresh = () => renderAll().catch(reportError);
+  setInterval(refresh, REFRESH_INTERVAL_MS);
+  // Refresh right away on wake/reconnect instead of waiting for the next interval.
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) refresh();
+  });
+  window.addEventListener("online", refresh);
   await renderAll();
-  setInterval(() => {
-    renderAll().catch(reportError);
-  }, REFRESH_INTERVAL_MS);
 }
 
 function reportError(err) {

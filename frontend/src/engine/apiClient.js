@@ -1,4 +1,14 @@
 const API_BASE_URL = "http://localhost:8000";
+const REQUEST_TIMEOUT_MS = 15_000;
+
+/** fetch() with a timeout: after the machine wakes from sleep, requests on stale
+ * connections can hang forever, which would leave the dashboard stuck on "Loading…". */
+function fetch(url, options = {}) {
+  return globalThis.fetch(url, {
+    ...options,
+    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+  });
+}
 
 /**
  * Fetch a single series (or expression) from the backend /query endpoint.

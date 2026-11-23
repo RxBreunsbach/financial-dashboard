@@ -66,25 +66,29 @@ def stop_existing() -> None:
         to_stop.append(proc)
         try:
             to_stop.extend(proc.children(recursive=True))
-        except psutil.NoSuchProcess:
+        except (psutil.NoSuchProcess, psutil.AccessDenied, psutil.ZombieProcess):
             pass
 
     if not to_stop:
         print("No existing backend/frontend/kiosk processes found.")
         return
 
+    # A single process we can't terminate (e.g. a sandboxed Chrome helper we lack
+    # permission for, or one stuck from a sleep/wake cycle) must not abort this
+    # loop: previously an uncaught AccessDenied here would crash fresh_start before
+    # it ever relaunched anything, silently leaving stale pre-sleep windows running.
     print(f"Stopping {len(to_stop)} existing process(es)...")
     for proc in to_stop:
         try:
             proc.terminate()
-        except psutil.NoSuchProcess:
+        except (psutil.NoSuchProcess, psutil.AccessDenied, psutil.ZombieProcess):
             pass
 
     _, alive = psutil.wait_procs(to_stop, timeout=5)
     for proc in alive:
         try:
             proc.kill()
-        except psutil.NoSuchProcess:
+        except (psutil.NoSuchProcess, psutil.AccessDenied, psutil.ZombieProcess):
             pass
 
 

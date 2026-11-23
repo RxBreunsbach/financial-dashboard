@@ -108,6 +108,8 @@ To reset everything in one step — stopping any backend, frontend, or kiosk win
 
 Ctrl+C stops the backend and frontend (kiosk windows stay open, since they're independent browser processes).
 
+If a dashboard is stuck on "Loading…" (e.g. after the machine wakes from sleep), run `fresh_start` again — it force-stops and relaunches every backend/frontend/kiosk process, and the frontend also times out and retries any hung request on its own.
+
 ### Running Tests
 
 ```powershell
