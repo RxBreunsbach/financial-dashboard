@@ -57,6 +57,12 @@ shows" below is each ticker's underlying company/fund.
 ### Oracle
 - **Series:** `stock:ORCL` — Oracle Corporation
 
+### Anthropic
+- **Series:** `stock:ANT` — Anthropic, PBC Class A Common Stock, a private-market
+  ticker (same mechanism as SpaceX/`SPCX` above) that Yahoo Finance tracks via
+  secondary-market trading data, not a traditional public listing. OpenAI does
+  not currently have an equivalent working ticker on Yahoo Finance.
+
 ## Notes
 - Panels can carry a `referenceLine` - a fixed horizontal marker on the
   chart, typically a price level of personal interest (e.g. a cost basis or

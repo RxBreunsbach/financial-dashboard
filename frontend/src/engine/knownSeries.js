@@ -14,6 +14,7 @@ export const KNOWN_SERIES = [
   { id: "stock:IXIC", label: "stock:IXIC — Nasdaq Composite" },
   { id: "stock:GSPC", label: "stock:GSPC — S&P 500" },
   { id: "stock:SPCX", label: "stock:SPCX — SpaceX" },
+  { id: "stock:ANT", label: "stock:ANT — Anthropic" },
   { id: "stock:INTC", label: "stock:INTC — Intel" },
   { id: "stock:SOX", label: "stock:SOX — Philadelphia Semiconductor Index" },
   { id: "stock:AMD", label: "stock:AMD — Advanced Micro Devices" },

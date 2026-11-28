@@ -140,6 +140,17 @@
       "series": "stock:ORCL",
       "title": "Oracle",
       "tooltip": "Oracle Corporation (ORCL)"
+    },
+    {
+      "id": "ant",
+      "type": "line",
+      "x": 0,
+      "y": 20,
+      "w": 16,
+      "h": 5,
+      "series": "stock:ANT",
+      "title": "Anthropic",
+      "tooltip": "Anthropic, PBC Class A Common Stock (private-market ticker, like SpaceX/SPCX)"
     }
   ]
 }

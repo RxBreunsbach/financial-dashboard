@@ -234,6 +234,11 @@ sources:
     ticker: SPCX
     schedule: "*/15 * * * mon-fri"
 
+  - series_id: stock:ANT
+    plugin: stock
+    ticker: ANT
+    schedule: "*/15 * * * mon-fri"
+
   - series_id: stock:INTC
     plugin: stock
     ticker: INTC
