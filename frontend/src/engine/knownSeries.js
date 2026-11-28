@@ -57,8 +57,8 @@ export const KNOWN_SERIES = [
   },
   { id: "fred:SOFR", label: "fred:SOFR — Secured Overnight Financing Rate" },
   {
-    id: "fred:RRPONTSYD",
-    label: "fred:RRPONTSYD — Overnight Reverse Repo (ON RRP), $B",
+    id: "fred:RPONTSYD",
+    label: "fred:RPONTSYD — Overnight Repo (Standing Repo Facility), $B",
   },
   { id: "fred:DPRIME", label: "fred:DPRIME — Bank Prime Loan Rate" },
   {

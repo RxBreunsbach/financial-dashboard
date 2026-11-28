@@ -113,15 +113,15 @@
       "logScale": true
     },
     {
-      "id": "rrp",
+      "id": "repo",
       "type": "line",
       "x": 32,
       "y": 0,
       "w": 16,
       "h": 6,
-      "series": "fred:RRPONTSYD",
-      "title": "Fed Reverse Repo (ON RRP)",
-      "tooltip": "Overnight Reverse Repurchase Agreements: Treasury securities sold by the Federal Reserve in its temporary open market operations, $ billions (FRED: RRPONTSYD) \u2014 cash money market funds park at the Fed overnight"
+      "series": "fred:RPONTSYD",
+      "title": "Fed Repo (Standing Repo Facility)",
+      "tooltip": "Overnight Repurchase Agreements: Treasury securities purchased by the Federal Reserve in its temporary open market operations, $ billions (FRED: RPONTSYD) \u2014 the Fed lending cash overnight against Treasury collateral; spikes signal cash scarcity in money markets (e.g. Sept 2019 repo crisis)"
     },
     {
       "id": "breakeven-inflation",

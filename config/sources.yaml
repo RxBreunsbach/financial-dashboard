@@ -79,9 +79,9 @@ sources:
     fred_series_id: SOFR
     schedule: "0 6 * * *"
 
-  - series_id: fred:RRPONTSYD
+  - series_id: fred:RPONTSYD
     plugin: fred
-    fred_series_id: RRPONTSYD
+    fred_series_id: RPONTSYD
     schedule: "0 6 * * *"
 
   - series_id: fred:DPRIME

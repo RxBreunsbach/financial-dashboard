@@ -64,18 +64,16 @@ daily per [config/sources.yaml](../config/sources.yaml).
   the time, and keeps the line's slope meaningful when zoomed out to longer
   ranges (e.g. 5Y/Max) where the series has grown substantially.
 
-### Fed Reverse Repo (ON RRP)
-- **Series:** `fred:RRPONTSYD`
+### Fed Repo (Standing Repo Facility)
+- **Series:** `fred:RPONTSYD`
 - **Transform:** none (raw $ billions)
-- **What it shows:** Daily volume at the Fed's Overnight Reverse Repurchase
-  Agreement facility — counterparties (mostly money market funds) lending
-  cash to the Fed overnight against Treasury collateral. A large balance
-  reflects excess cash parked at the Fed earning a safe, Fed-set rate rather
-  than being lent elsewhere; its multi-year drawdown since 2022-23 has been
-  a closely watched gauge of shrinking system-wide liquidity as the Fed's
-  balance sheet runs off (QT). Not to be confused with the Fed's *repo*
-  (not reverse) facility, where the Fed instead lends cash out — that's the
-  opposite direction and a cash-scarcity signal rather than a cash-glut one.
+- **What it shows:** Daily volume at the Fed's Standing Repo Facility — the
+  Fed lending cash overnight to eligible counterparties against Treasury
+  (and agency/MBS) collateral. Usage is normally near zero; spikes signal
+  cash scarcity in money markets, as seen in the September 2019 repo-rate
+  spike. Not to be confused with the Fed's *reverse* repo facility
+  (`RRPONTSYD`), where counterparties instead lend cash *to* the Fed — the
+  opposite direction, reflecting a cash glut rather than cash scarcity.
 
 ### Inflation Expectations
 - **Series:** `fred:DGS5 - fred:DFII5`, `fred:DGS10 - fred:DFII10`,
