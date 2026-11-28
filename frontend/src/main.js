@@ -357,16 +357,38 @@ async function main() {
     instances.set(panelSpec.id, instance);
   }
 
+  // After a long sleep/wake cycle (or days of uptime), a kiosk tab's existing
+  // keep-alive connections can go permanently stale - fetch() then fails or
+  // times out forever on every retry, even though the backend is healthy and a
+  // brand new tab works fine. Only a full navigation re-establishes working
+  // sockets, so once every panel fails together on two refreshes in a row
+  // (ruling out one flaky series, or a single transient blip), force a reload
+  // rather than leaving the dashboard stuck showing errors indefinitely.
+  let consecutiveTotalFailures = 0;
+
   async function renderAll() {
-    await Promise.all(
-      spec.panels.map((panelSpec) =>
-        panelSpec.series
-          ? renderPanel(panelSpec).catch((err) =>
-              showPanelError(panelSpec.id, err),
-            )
-          : undefined,
-      ),
+    const panelsWithSeries = spec.panels.filter((p) => p.series);
+    const results = await Promise.allSettled(
+      panelsWithSeries.map((panelSpec) => renderPanel(panelSpec)),
     );
+    results.forEach((result, i) => {
+      if (result.status === "rejected") {
+        showPanelError(panelsWithSeries[i].id, result.reason);
+      }
+    });
+
+    const allFailed =
+      panelsWithSeries.length > 0 &&
+      results.every((result) => result.status === "rejected");
+    if (!allFailed) {
+      consecutiveTotalFailures = 0;
+      return;
+    }
+    consecutiveTotalFailures += 1;
+    if (consecutiveTotalFailures >= 2 && !document.body.classList.contains("dashboard-editing")) {
+      console.warn("All panels failed twice in a row; reloading to recover stale connections.");
+      window.location.reload();
+    }
   }
 
   // The dashboard JSON's `timeRange` is only a fallback default (and gets overwritten

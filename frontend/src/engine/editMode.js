@@ -301,6 +301,9 @@ export function createEditMode({
     grid.setStatic(!editing);
     toggleButton.textContent = editing ? "Done" : "Edit";
     toolbar.classList.toggle("hidden", !editing);
+    // Lets other code (e.g. main.js's stale-connection auto-reload) check whether
+    // edit mode is active without needing a direct reference to this closure.
+    document.body.classList.toggle("dashboard-editing", editing);
     // The time-range selector isn't useful while editing panel layout/fields,
     // and competes for space in the header's single row with the Edit toggle.
     document
