@@ -2,11 +2,8 @@
 
 Treasury yields, inflation, credit spreads, and a handful of other
 macro/commodity indicators. Spec: [rates.json](./rates.json). Default time
-range: `1Y`. Series are sourced from FRED (`fred` plugin) and from Yahoo
-Finance (`stock` plugin, via `yfinance` — used here for index tickers that
-mirror a FRED series from a second provider). All are refreshed per
-[config/sources.yaml](../config/sources.yaml) (FRED daily, stock tickers every
-15 minutes during market hours).
+range: `1Y`. All series are sourced from FRED (`fred` plugin), refreshed
+daily per [config/sources.yaml](../config/sources.yaml).
 
 ## Panels
 
@@ -67,22 +64,18 @@ mirror a FRED series from a second provider). All are refreshed per
   the time, and keeps the line's slope meaningful when zoomed out to longer
   ranges (e.g. 5Y/Max) where the series has grown substantially.
 
-### IRX vs DGS3MO
-- **Series:** `stock:IRX` (`^IRX`, Yahoo Finance), `fred:DGS3MO`
-- **Transform:** none (raw %)
-- **What it shows:** A cross-source sanity check between Yahoo Finance's
-  `^IRX` (13-week T-Bill index) and FRED's fitted Constant-Maturity-Treasury
-  curve value at 3 months — here the two lines run **~15-25 bps apart**,
-  which is expected rather than a data error. T-Bills are discount
-  securities quoted on a **bank discount basis** (`^IRX`), while `DGS3MO` is
-  a **bond-equivalent yield** off FRED's fitted CMT curve; discount yields
-  are mathematically always a bit lower than bond-equivalent yields for the
-  same price (~10 bps of the gap), and `^IRX` tracks one specific
-  on-the-run bill rather than the fitted curve (the remaining ~10-15 bps,
-  from that bill's on-the-run liquidity premium). Treasury notes/bonds don't
-  have this discount-basis conversion at all, since they're coupon-bearing
-  and already quoted as yield-to-maturity — which is why a similar
-  comparison on a coupon security would show only a few basis points of gap.
+### Fed Reverse Repo (ON RRP)
+- **Series:** `fred:RRPONTSYD`
+- **Transform:** none (raw $ billions)
+- **What it shows:** Daily volume at the Fed's Overnight Reverse Repurchase
+  Agreement facility — counterparties (mostly money market funds) lending
+  cash to the Fed overnight against Treasury collateral. A large balance
+  reflects excess cash parked at the Fed earning a safe, Fed-set rate rather
+  than being lent elsewhere; its multi-year drawdown since 2022-23 has been
+  a closely watched gauge of shrinking system-wide liquidity as the Fed's
+  balance sheet runs off (QT). Not to be confused with the Fed's *repo*
+  (not reverse) facility, where the Fed instead lends cash out — that's the
+  opposite direction and a cash-scarcity signal rather than a cash-glut one.
 
 ### Inflation Expectations
 - **Series:** `fred:DGS5 - fred:DFII5`, `fred:DGS10 - fred:DFII10`,
@@ -127,10 +120,6 @@ mirror a FRED series from a second provider). All are refreshed per
   panels on this dashboard.
 
 ## Notes
-- Panels comparing a `stock:` ticker against a `fred:` series exist as
-  cross-source sanity checks, not because the two are expected to be
-  identical — see the 13-Week T-Bill panel above for a worked example of how
-  to reason about an expected gap vs. a real discrepancy.
 - `rebase100` is not used on this dashboard's newer panels where the two
   series already share units and are on a comparable scale; it's reserved
   for panels mixing a level and a rate, or two levels of very different

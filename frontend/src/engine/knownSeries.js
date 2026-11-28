@@ -56,6 +56,10 @@ export const KNOWN_SERIES = [
     label: "fred:PPIFIS — PPI, Final Demand (use yoy transform for inflation %)",
   },
   { id: "fred:SOFR", label: "fred:SOFR — Secured Overnight Financing Rate" },
+  {
+    id: "fred:RRPONTSYD",
+    label: "fred:RRPONTSYD — Overnight Reverse Repo (ON RRP), $B",
+  },
   { id: "fred:DPRIME", label: "fred:DPRIME — Bank Prime Loan Rate" },
   {
     id: "fred:MORTGAGE30US",

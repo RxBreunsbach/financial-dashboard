@@ -113,18 +113,15 @@
       "logScale": true
     },
     {
-      "id": "irx",
+      "id": "rrp",
       "type": "line",
       "x": 32,
       "y": 0,
       "w": 16,
       "h": 6,
-      "series": [
-        "stock:IRX",
-        "fred:DGS3MO"
-      ],
-      "title": "IRX vs DGS3MO",
-      "tooltip": "CBOE 13-Week Treasury Bill Index (^IRX, Yahoo Finance) vs FRED's 3-Month Treasury Constant Maturity Rate (DGS3MO), %"
+      "series": "fred:RRPONTSYD",
+      "title": "Fed Reverse Repo (ON RRP)",
+      "tooltip": "Overnight Reverse Repurchase Agreements: Treasury securities sold by the Federal Reserve in its temporary open market operations, $ billions (FRED: RRPONTSYD) \u2014 cash money market funds park at the Fed overnight"
     },
     {
       "id": "breakeven-inflation",

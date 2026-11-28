@@ -78,7 +78,7 @@
       "id": "msft",
       "type": "line",
       "x": 16,
-      "y": 18,
+      "y": 12,
       "w": 16,
       "h": 6,
       "series": "stock:MSFT",
@@ -123,7 +123,7 @@
       "id": "orcl",
       "type": "line",
       "x": 16,
-      "y": 12,
+      "y": 18,
       "w": 16,
       "h": 6,
       "series": "stock:ORCL",
@@ -139,7 +139,8 @@
       "h": 6,
       "series": "stock:ANT",
       "title": "Anthropic",
-      "tooltip": "Anthropic, PBC Class A Common Stock (private-market ticker, like SpaceX/SPCX)"
+      "tooltip": "Anthropic, PBC Class A Common Stock (private-market ticker, like SpaceX/SPCX)",
+      "referenceLine": 83
     }
   ]
 }
