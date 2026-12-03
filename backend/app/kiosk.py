@@ -101,6 +101,7 @@ def launch_dashboards(
     saved = load_layouts() if restore else {}
     for dashboard in dashboards:
         url = f"{FRONTEND_URL}/?dashboard={dashboard}&kiosk=1"
+        profile_dir = Path(_profile_dir(dashboard))
         layout = saved.get(dashboard)
         x, y, w, h = (
             (layout.x, layout.y, layout.width, layout.height)
@@ -114,7 +115,9 @@ def launch_dashboards(
                 f"--window-size={w},{h}",
                 f"--window-position={x},{y}",
                 "--new-window",
-                f"--user-data-dir={_profile_dir(dashboard)}",
+                f"--user-data-dir={profile_dir}",
+                f"--disk-cache-dir={profile_dir / 'http-cache'}",
+                "--disk-cache-size=1",
             ]
         )
 

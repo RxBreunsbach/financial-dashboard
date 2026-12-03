@@ -120,7 +120,7 @@
       "w": 16,
       "h": 6,
       "series": "fred:RPONTSYD",
-      "title": "Fed Repo (Standing Repo Facility)",
+      "title": "Fed Repo",
       "tooltip": "Overnight Repurchase Agreements: Treasury securities purchased by the Federal Reserve in its temporary open market operations, $ billions (FRED: RPONTSYD) \u2014 the Fed lending cash overnight against Treasury collateral; spikes signal cash scarcity in money markets (e.g. Sept 2019 repo crisis)"
     },
     {

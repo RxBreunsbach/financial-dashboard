@@ -2,6 +2,7 @@
   "title": "Markets",
   "timeRange": "1M",
   "showDailyChange": true,
+  "highlightDailyChangeBorders": true,
   "variables": [],
   "panels": [
     {
@@ -139,6 +140,7 @@
       "series": "stock:VIX",
       "title": "VIX",
       "tooltip": "CBOE Volatility Index (market fear gauge)",
+      "highlightChange": false,
       "color": "#f97316"
     },
     {

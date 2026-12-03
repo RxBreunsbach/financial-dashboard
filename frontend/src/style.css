@@ -74,6 +74,14 @@ header {
   overflow: hidden;
 }
 
+.daily-change-borders .panel:has(.panel-change-daily.daily-gain) {
+  border-color: #22c55e;
+}
+
+.daily-change-borders .panel:has(.panel-change-daily.daily-loss) {
+  border-color: #ef4444;
+}
+
 .panel-chart {
   width: 100%;
   height: 100%;

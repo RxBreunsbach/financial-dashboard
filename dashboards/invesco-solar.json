@@ -2,6 +2,7 @@
   "title": "Invesco Solar",
   "timeRange": "1M",
   "showDailyChange": true,
+  "highlightDailyChangeBorders": true,
   "variables": [],
   "panels": [
     {

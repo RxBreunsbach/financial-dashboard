@@ -74,8 +74,12 @@ class StockSource(Source):
             price = quote.get("c")
             if not price:
                 return
-        except (requests.RequestException, ValueError):
-            logger.exception("Finnhub quote patch failed for %s", self.series_id)
+        except requests.HTTPError as exc:
+            status = exc.response.status_code if exc.response is not None else "unknown"
+            logger.error("Finnhub quote patch failed for %s (HTTP %s)", self.series_id, status)
+            return
+        except (requests.RequestException, ValueError) as exc:
+            logger.error("Finnhub quote patch failed for %s (%s)", self.series_id, type(exc).__name__)
             return
 
         last = df.index[-1]

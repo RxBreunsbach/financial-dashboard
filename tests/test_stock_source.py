@@ -5,6 +5,7 @@ from unittest.mock import MagicMock, patch
 
 import pandas as pd
 import pytest
+import requests
 
 from app.sources.stock import StockSource
 
@@ -131,3 +132,20 @@ def test_fetch_history_skips_patch_without_finnhub_key(monkeypatch) -> None:
 
     mock_get.assert_not_called()
     assert pd.isna(df["value"].iloc[-1])
+
+
+def test_finnhub_error_logs_status_without_exposing_key(monkeypatch, caplog) -> None:
+    monkeypatch.setenv("FINNHUB_API_KEY", "sensitive-test-key")
+    response = requests.Response()
+    response.status_code = 403
+    response.url = "https://example.test/quote?token=sensitive-test-key"
+    source = StockSource("stock:DORL", ticker="DORL.TA")
+    df = pd.DataFrame({"value": [float("nan")]})
+
+    with patch("app.sources.stock.requests.get", return_value=response):
+        source._patch_unfinalized_latest_bar(df)
+
+    assert pd.isna(df["value"].iloc[-1])
+    assert "stock:DORL" in caplog.text
+    assert "403" in caplog.text
+    assert "sensitive-test-key" not in caplog.text

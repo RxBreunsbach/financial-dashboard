@@ -1,11 +1,11 @@
 # Financial Dashboard
 
-A personal dashboard for visualizing current and historical financial data (stocks, bonds/rates via FRED, crypto), with all collected data archived permanently for later re-visualization.
+A personal dashboard for visualizing current and historical financial data (stocks, bonds/rates via FRED, crypto), with collected data stored locally for later re-visualization.
 
 ## What It Does
 
-1. **Collect** — Source plugins (`backend/app/sources/`) fetch historical data (FRED, Yahoo Finance, Coinbase); a background scheduler (`backend/app/scheduler.py`) periodically re-fetches each series per its cron schedule in `config/sources.yaml` (crypto every 15 minutes, FRED/stocks daily).
-2. **Archive** — Every fetched row is appended to a permanent, source-agnostic Parquet archive; raw data is never modified or deleted.
+1. **Collect** — Source plugins (`backend/app/sources/`) fetch historical data (FRED, Yahoo Finance, Coinbase); a background scheduler (`backend/app/scheduler.py`) re-fetches each series per its cron schedule in `config/sources.yaml` (FRED daily, crypto every 15 minutes, and stocks every 15 minutes on weekdays). Stock refreshes can be skipped after the daily bar is complete.
+2. **Archive** — Fetched observations are stored in a source-agnostic Parquet archive. A new observation for the same series and timestamp replaces the previous value, so earlier revisions are not retained.
 3. **Query** — The `/query` API reads the archive with DuckDB, evaluates series expressions (e.g. `fred:DGS10 - fred:DGS2`), applies optional transforms, and resamples to a chart-friendly number of points.
 4. **Visualize** — The frontend loads a dashboard spec (JSON) and renders each panel (Plotly line charts, or a Plotly yield-curve snapshot panel) in a `gridstack.js` grid layout, polling `/query` for every panel on a fixed interval so all panels refresh together.
 5. **Edit** — An in-browser edit mode lets you drag/resize panels, add/remove/edit panels, and save the layout back to the dashboard's JSON file.
@@ -26,6 +26,8 @@ A personal dashboard for visualizing current and historical financial data (stoc
 | Frontend panel types   | `frontend/src/panels/`                                          |
 | Secrets                | `.env` (gitignored, see `.env.example`)                         |
 | Tests                  | `tests/`                                                        |
+
+Archive rows contain `timestamp`, `series_id`, and `value`; stock and crypto rows also contain `open`, `high`, `low`, `close`, and `volume`. The archive and kiosk window layouts are excluded from Git and should be backed up separately.
 
 ## API Endpoints
 
@@ -86,6 +88,9 @@ npm run dev
 
 Visit `http://localhost:5173/?dashboard=rates` to view the sample dashboards (`rates`, `markets`, `jobs`, `ai`, `invesco-solar` — see `dashboards/*.json`). Each dashboard can have an optional `dashboards/{name}.md` file with notes on where its panels' data comes from and how it's calculated; if present, it's shown via the "Docs" button in the dashboard's header.
 
+Set `highlightChange` to `false` on a panel to exclude it from the dashboard's best/worst period and daily change highlights while still showing its percentages.
+Set `highlightDailyChangeBorders` to `true` on a dashboard to outline its daily best and worst panels in green and red.
+
 ### Kiosk Mode
 
 To open a dashboard in a headerless (no address bar/tabs) browser window, e.g. for a dedicated monitor, with the dev servers already running:
@@ -97,6 +102,8 @@ To open a dashboard in a headerless (no address bar/tabs) browser window, e.g. f
 Requires Chrome or Edge. Defaults to Chrome; pass `--browser edge` to use Edge instead. Pass a different dashboard name as the argument (defaults to `rates`), and optionally `--width`/`--height`.
 
 Each kiosk window reports its position and size to the backend, which saves them to `data/window_layout.json` (gitignored). The next `kiosk` or `fresh_start` reopens each dashboard where you left it. Passing `--width`/`--height` ignores the saved layout.
+
+Kiosk windows use a separate, minimal browser disk cache to avoid stale or corrupt cached frontend files preventing a dashboard from loading.
 
 ### Fresh Start
 

@@ -94,7 +94,7 @@ function hasIncompleteHistory(results, range) {
 /** Shows each series' % change from its first to last visible point (and,
  * when `showDailyChange` is set on the dashboard spec, a secondary 1-day
  * change line below each) - multi-series lines use the trace colors. */
-function updateChange(panelId, traces, showDailyChange) {
+function updateChange(panelId, traces, showDailyChange, highlightChange) {
   const el = document.getElementById(`panel-change-${panelId}`);
   el.replaceChildren();
   const multi = traces.length > 1;
@@ -110,7 +110,7 @@ function updateChange(panelId, traces, showDailyChange) {
     line.textContent = `${pct >= 0 ? "+" : ""}${pct.toFixed(2)}%`;
     if (color) line.style.color = color;
     el.appendChild(line);
-    if (!multi) periodChanges.set(panelId, { pct, el: line });
+    if (!multi && highlightChange) periodChanges.set(panelId, { pct, el: line });
 
     // 1-day change: the last two points of whatever's already fetched, so
     // this reflects the latest daily close-to-close move for any range with
@@ -125,7 +125,7 @@ function updateChange(panelId, traces, showDailyChange) {
         dailyLine.className = "panel-change-daily";
         dailyLine.textContent = `${dailyPct >= 0 ? "+" : ""}${dailyPct.toFixed(2)}%`;
         el.appendChild(dailyLine);
-        if (!multi) dailyChanges.set(panelId, { pct: dailyPct, el: dailyLine });
+        if (!multi && highlightChange) dailyChanges.set(panelId, { pct: dailyPct, el: dailyLine });
       }
     }
   });
@@ -220,6 +220,7 @@ async function main() {
   const { spec, variables } = await loadDashboardWithRetry();
   titleEl.textContent = spec.title;
   setDashboardIdentity(spec.title);
+  gridEl.classList.toggle("daily-change-borders", spec.highlightDailyChangeBorders === true);
 
   const totalGridUnits = Math.max(
     4 * GRID_SCALE,
@@ -337,7 +338,7 @@ async function main() {
     if (panelModule.showChangeOverlay !== false) {
       dailyChanges.delete(panelSpec.id);
       periodChanges.delete(panelSpec.id);
-      updateChange(panelSpec.id, traces, spec.showDailyChange);
+      updateChange(panelSpec.id, traces, spec.showDailyChange, panelSpec.highlightChange !== false);
       highlightDailyExtremes();
     }
 
